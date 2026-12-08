@@ -1,0 +1,30 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex">
+<title>Encantolândia · A prévia está pronta</title>
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--verm:#B3202A;--verm2:#8E141C;--ouro:#D4A437;--verde:#1F5A3A;--creme:#FBF6EA;--tinta:#2B1D14}
+*{box-sizing:border-box}body{margin:0;font-family:Nunito,system-ui,sans-serif;background:var(--creme);color:var(--tinta)}
+.wrap{max-width:520px;margin:0 auto;padding:20px 18px 40px;text-align:center}
+h1{font-size:25px;margin:6px 0}h1 em{font-family:'Great Vibes';font-style:normal;color:var(--verm);font-size:1.4em;font-weight:400}
+.v{position:relative;aspect-ratio:9/16;max-height:58vh;margin:14px auto;border-radius:18px;overflow:hidden;border:3px solid var(--ouro);background:#000}
+.v video{width:100%;height:100%;object-fit:cover}.selo{position:absolute;top:10px;left:10px;background:var(--verm);color:#fff;font-size:12px;font-weight:800;padding:4px 10px;border-radius:14px}
+.box{background:#fff;border-radius:18px;padding:18px;text-align:left;box-shadow:0 4px 16px rgba(60,20,10,.07)}
+.box li{margin:6px 0}.de{color:#888}.por{font-size:42px;font-weight:800;color:var(--verm);line-height:1.1}
+.btn{display:block;padding:17px;border-radius:14px;background:linear-gradient(180deg,#2ea35f,#1d7a44);color:#fff;font-weight:800;font-size:18px;text-decoration:none;box-shadow:0 6px 0 #135631;margin-top:14px;text-align:center}
+.mini{font-size:13px;color:#7a6a58;margin-top:10px;text-align:center}
+</style></head><body><div class="wrap">
+<!-- Prévia gerada (primeiros ~8s com o nome). CHECKOUT = Ticto (TICTO_CHECKOUT_URL). Preço decidido 08-12: R$14,90 (era 9,90; revisão tráfego); bump foto R$9,90 fica no checkout da Ticto. -->
+<h1>A prévia de <em id="n">Maria</em> está pronta!</h1>
+<p>Olha o Papai Noel encontrando o nome dela no livro 👇</p>
+<div class="v"><span class="selo">PRÉVIA</span><video id="vid" autoplay playsinline controls poster="poster.jpg"><source src="demo.mp4#t=0,9" type="video/mp4"></video></div>
+<div class="box">
+ <b>No vídeo completo, o Noel ainda:</b>
+ <ul><li>fala a idade e o quanto ela cresceu</li><li>conta o segredinho que vocês escolheram</li><li>diz que os elfos já estão fazendo o presente</li><li>se despede e pede o biscoitinho do dia 24</li></ul>
+ <b>+ Certificado de Criança Bem-Comportada pra imprimir</b>
+ <div style="text-align:center;margin-top:12px"><div class="de">vídeos assim saem por <s>R$ 39,90</s> em outros sites</div><div class="por">R$ 14,90</div><div class="mini" style="margin:0">pagamento único · Pix ou cartão</div></div>
+ <a class="btn" id="cta" href="https://payment.ticto.app/O43534EAD">LIBERAR O VÍDEO COMPLETO 🎁</a>
+ <div class="mini">Chega na hora no seu WhatsApp e na área da família · Garantia de 7 dias</div>
+</div></div>
+<script>try{const p=JSON.parse(localStorage.getItem('pedido_noel')||'{}');if(p.nome)n.textContent=p.nome;}catch(e){}
+vid.addEventListener('timeupdate',()=>{if(vid.currentTime>9){vid.pause();vid.currentTime=9}});</script>
+</body></html>

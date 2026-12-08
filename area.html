@@ -1,0 +1,39 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex">
+<meta name="theme-color" content="#8E141C"><title>Encantolândia · Cantinho da família</title>
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--verm:#B3202A;--verm2:#8E141C;--ouro:#D4A437;--verde:#1F5A3A;--creme:#FBF6EA;--tinta:#2B1D14}
+*{box-sizing:border-box}body{margin:0;font-family:Nunito,system-ui,sans-serif;background:var(--creme);color:var(--tinta)}
+.top{background:linear-gradient(160deg,var(--verm2),#3a0b10);color:#fff;padding:22px 20px 26px;border-radius:0 0 26px 26px}
+.top small{color:var(--ouro);font-weight:800;letter-spacing:.06em;text-transform:uppercase;font-size:12px}.top h1{margin:6px 0 0;font-size:24px}.top h1 em{font-family:'Great Vibes';font-style:normal;color:var(--ouro);font-size:1.4em;font-weight:400}
+.wrap{max-width:520px;margin:0 auto;padding:18px 18px 90px}
+.card{background:#fff;border-radius:18px;padding:16px;margin:0 0 14px;box-shadow:0 4px 16px rgba(60,20,10,.07)}
+.card h2{font-size:17px;margin:0 0 10px}video{width:100%;border-radius:12px;aspect-ratio:9/16;max-height:60vh;background:#000}
+.row{display:flex;gap:10px}.btn{flex:1;display:block;text-align:center;padding:13px;border-radius:12px;background:var(--verde);color:#fff;font-weight:800;text-decoration:none}.btn.alt{background:#f2e8d4;color:var(--tinta)}
+.item{display:flex;align-items:center;gap:12px;padding:10px 0;border-top:1px solid #f0e6d2}.item:first-of-type{border:0}.ic{font-size:26px}.item div{flex:1}.item b{display:block}.item span{font-size:13px;color:#7a6a58}.item a{font-weight:800;color:var(--verm);text-decoration:none}
+.oferta{border:2px dashed var(--ouro)}.preco{font-weight:800;color:var(--verm)}
+.prox{display:grid;grid-template-columns:1fr 1fr;gap:10px}.prox .card{margin:0;text-align:center;padding:14px 10px}.prox .ic{font-size:34px}.tag{font-size:11px;background:#f2e8d4;border-radius:10px;padding:2px 8px}
+.nav{position:fixed;left:0;right:0;bottom:0;background:#fff;display:flex;justify-content:space-around;padding:10px 0 14px;box-shadow:0 -4px 14px rgba(0,0,0,.06);font-size:12px;text-align:center}.nav b{display:block;font-size:20px}
+</style></head><body>
+<!-- PROTÓTIPO área da família (estilo app/PWA). Acesso por link mágico no WhatsApp (?p=CODIGO), sem senha. Dados virão do backend (Supabase free). -->
+<header class="top"><small>Encantolândia · Cantinho da família</small><h1>Oi, família da <em id="nome">Maria</em></h1></header>
+<div class="wrap">
+ <div class="card"><h2>🎅 O recado do Papai Noel</h2><video controls playsinline poster="poster.jpg"><source src="demo.mp4" type="video/mp4"></video>
+  <div class="row" style="margin-top:10px"><a class="btn" href="demo.mp4" download>Baixar vídeo</a><a class="btn alt" id="zap" href="#">Mandar pros avós</a></div></div>
+ <div class="card"><h2>🎁 Seus presentes</h2>
+  <div class="item"><span class="ic">📜</span><div><b>Certificado de Criança Bem-Comportada</b><span>PDF pra imprimir</span></div><a href="#">Abrir</a></div>
+  <div class="item"><span class="ic">✉️</span><div><b>Carta do Papai Noel</b><span>Com o nome dela</span></div><a href="#">Abrir</a></div></div>
+ <div class="card oferta"><h2>✨ Só pra quem já é da família</h2>
+  <div class="item"><span class="ic">📞</span><div><b>Ligação do Papai Noel</b><span>Áudio de 30s no WhatsApp da mamãe</span></div><a href="https://payment.ticto.app/O4BAAC0EB" class="preco">R$ 14,90</a></div>
+  <div class="item"><span class="ic">🧒</span><div><b>Vídeo pro irmãozinho</b><span>Mesmo Noel, outro nome</span></div><a href="#" class="preco">R$ 12,90</a></div>
+  <div class="item"><span class="ic">✂️</span><div><b>Kit Mágico de Natal</b><span>Pegadas do Noel, etiquetas, colorir</span></div><a href="#" class="preco">R$ 7,90</a></div></div>
+ <!-- ESPAÇO CROSS-SELL: produto exclusivo bloqueado (definir depois; provável assinatura). Gustavo 08-12. -->
+ <div class="card" style="position:relative;opacity:.92;border:2px solid var(--ouro)"><h2>🔒 Cantinho Secreto do Magiquinho</h2><p style="margin:6px 0 10px;font-size:14px">Um presente exclusivo pra quem já é da família Encantolândia. Em breve aqui.</p><a class="btn alt" href="#" aria-disabled="true">Desbloquear</a></div>
+ <h2 style="font-size:17px;margin:20px 4px 10px">🌈 Vem aí</h2>
+ <div class="prox"><div class="card"><div class="ic">🐰</div><b>Recado do Coelhinho</b><br><span class="tag">Páscoa</span></div>
+  <div class="card"><div class="ic">🎂</div><b>Parabéns de personagem</b><br><span class="tag">Aniversário</span></div></div>
+</div>
+<nav class="nav"><a><b>🏠</b>Início</a><a><b>🎁</b>Presentes</a><a><b>✨</b>Novidades</a></nav>
+<script>const q=new URLSearchParams(location.search);if(q.get('n'))nome.textContent=q.get('n');
+zap.href='https://wa.me/?text='+encodeURIComponent('Olha o recado que o Papai Noel mandou! 🎅 '+location.href);</script>
+</body></html>

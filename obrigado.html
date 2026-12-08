@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Encantolândia · Conte pro Papai Noel sobre seu filho</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--verm:#B3202A;--ouro:#D4A437;--verde:#1F5A3A;--creme:#FBF6EA;--tinta:#2B1D14}
+*{box-sizing:border-box}body{margin:0;font-family:Nunito,system-ui,sans-serif;color:var(--tinta);background:var(--creme);line-height:1.5}
+.wrap{max-width:560px;margin:0 auto;padding:0 20px}
+.topo{background:radial-gradient(ellipse at top,#2a0f12 0%,#140708 70%);color:#fff;text-align:center;padding:28px 0}
+.topo h1{font-size:28px;margin:6px 0}.topo h1 em{font-family:'Great Vibes',cursive;font-style:normal;color:var(--ouro);font-size:1.3em;font-weight:400}
+.ok{display:inline-block;background:var(--verde);color:#fff;border-radius:20px;padding:4px 14px;font-weight:800;font-size:14px}
+form{padding:24px 0 40px}
+fieldset{border:2px solid #eadfc8;background:#fff;border-radius:16px;padding:16px 16px 6px;margin:0 0 18px}
+legend{font-weight:800;color:var(--verm);padding:0 6px}
+label{display:block;font-weight:700;margin:0 0 4px}
+.dica{display:block;font-weight:400;font-size:13px;color:#7a6a58;margin-bottom:6px}
+input,select,textarea{width:100%;font:inherit;padding:12px;border:1.5px solid #d9ccb1;border-radius:10px;margin:0 0 14px;background:#fffdf8}
+textarea{min-height:76px;resize:vertical}
+.conta{font-size:12px;color:#7a6a58;text-align:right;margin:-10px 0 12px}
+.btn{display:block;width:100%;padding:18px;border:0;border-radius:14px;background:linear-gradient(180deg,#2ea35f,#1d7a44);color:#fff;font:800 18px Nunito,sans-serif;box-shadow:0 6px 0 #135631;cursor:pointer}
+.extra{display:none}.mais{background:none;border:2px dashed var(--ouro);color:var(--tinta);font:700 15px Nunito,sans-serif;border-radius:12px;padding:12px;width:100%;margin:0 0 18px;cursor:pointer}
+.priv{font-size:12px;color:#7a6a58;text-align:center;margin-top:12px}
+</style>
+</head>
+<body>
+<header class="topo"><div class="wrap">
+  <span class="ok">✔ Pagamento recebido</span>
+  <h1>Agora conte pro <em>Papai Noel</em></h1>
+  <p>Leva 2 minutinhos. O recado chega no seu WhatsApp e no e-mail em até 12 horas.</p>
+</div></header>
+
+<main class="wrap">
+<!-- FORM_ENDPOINT: trocar pelo endereço do formulário escolhido (Tally, Google Forms ou webhook do n8n). Até lá a página não envia nada. -->
+<form action="FORM_ENDPOINT" method="POST">
+  <input type="hidden" name="pacote" id="pacote" value="">
+
+  <fieldset>
+    <legend>🎄 Sobre a criança</legend>
+    <label for="nome1">Nome da criança <span class="dica">Do jeito que vocês chamam em casa (pode ser apelido).</span></label>
+    <input id="nome1" name="crianca1_nome" required maxlength="30" placeholder="Ex.: Miguel">
+    <label for="pron1">Como se fala o nome? <span class="dica">Só se for diferente do jeito escrito. Ex.: "Ráyan", "Isadóra".</span></label>
+    <input id="pron1" name="crianca1_pronuncia" maxlength="40" placeholder="Opcional">
+    <label for="gen1">É menino ou menina? <span class="dica">Pro Papai Noel falar "ele" ou "ela" certinho.</span></label>
+    <select id="gen1" name="crianca1_genero" required><option value="">Escolha</option><option value="m">Menino</option><option value="f">Menina</option></select>
+    <label for="idade1">Idade</label>
+    <input id="idade1" name="crianca1_idade" type="number" min="1" max="14" required placeholder="Ex.: 6">
+    <label for="pedido1">O que pediu de Natal? <span class="dica">Curto e do jeito da criança. Ex.: "uma bicicleta azul".</span></label>
+    <input id="pedido1" name="crianca1_pedido" required maxlength="80">
+    <label for="seg1">O segredinho 🤫 <span class="dica">Algo que só vocês sabem, escrito como se o Noel fosse contar. Ex.: "aprendeu a andar de bicicleta sem rodinha", "perdeu o primeiro dentinho", "cuida muito bem do Pipoca, seu cachorrinho".</span></label>
+    <textarea id="seg1" name="crianca1_segredinho" required maxlength="120" data-conta="c1"></textarea>
+    <div class="conta" id="c1">0/120</div>
+  </fieldset>
+
+  <!-- Pacote Família: até 3 crianças. Copiar o bloco acima trocando 1 por 2 e 3 ao ativar. -->
+  <button type="button" class="mais" id="btnmais" hidden>+ Adicionar outra criança (pacote Família)</button>
+
+  <fieldset>
+    <legend>📬 Pra onde mandar</legend>
+    <label for="resp">Seu nome</label>
+    <input id="resp" name="responsavel_nome" required maxlength="40">
+    <label for="whats">WhatsApp com DDD</label>
+    <input id="whats" name="whatsapp" type="tel" required placeholder="(44) 99999-9999">
+    <label for="email">E-mail <span class="dica">Use o mesmo da compra.</span></label>
+    <input id="email" name="email" type="email" required>
+  </fieldset>
+
+  <button class="btn" type="submit">ENVIAR PRO PAPAI NOEL 🎅</button>
+  <p class="priv">Usamos essas informações só pra fazer o seu recado. Feito com tecnologia, com a voz do Papai Noel e o que você conta.</p>
+</form>
+</main>
+<script>
+// pacote vem na URL de retorno do Stripe: obrigado.html?pacote=recado|magico|familia
+var p=new URLSearchParams(location.search).get('pacote')||'';document.getElementById('pacote').value=p;
+if(p==='familia')document.getElementById('btnmais').hidden=false;
+document.querySelectorAll('[data-conta]').forEach(function(t){t.addEventListener('input',function(){document.getElementById(t.dataset.conta).textContent=t.value.length+'/120'})});
+</script>
+</body>
+</html>
