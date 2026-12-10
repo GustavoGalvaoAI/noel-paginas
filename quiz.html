@@ -16,22 +16,25 @@ textarea{min-height:90px;resize:vertical}.contador{font-size:12px;color:#7a6a58;
 .ops button.sel{border-color:var(--verm);background:#fdeeee;font-weight:800}
 .ops.pede button{font-size:15px;padding:12px 10px;line-height:1.25;text-align:left}.ops.pede button:last-child{grid-column:1/-1;text-align:center}
 .btn{display:block;width:100%;padding:17px;border:0;border-radius:14px;background:linear-gradient(180deg,#2ea35f,#1d7a44);color:#fff;font:inherit;font-weight:800;font-size:18px;cursor:pointer;box-shadow:0 6px 0 #135631}
-.btn:disabled{opacity:.45;cursor:not-allowed}.voltar{background:none;border:0;color:#7a6a58;font:inherit;margin-top:14px;cursor:pointer}
+.btn.off{opacity:.45}
+.lb{display:block;font-weight:800;font-size:15px;margin:2px 0 6px}.lb span{font-weight:400;color:#7a6a58;font-size:13px}
+.aviso{background:#fff6f5;border:1.5px solid var(--verm);color:var(--verm);border-radius:12px;padding:10px 12px;font-weight:700;font-size:14px;margin:0 0 12px}
+.erro{border-color:var(--verm)!important;background:#fff6f5!important}.voltar{background:none;border:0;color:#7a6a58;font:inherit;margin-top:14px;cursor:pointer}
 .ex{background:#fff;border-left:4px solid var(--ouro);padding:10px 12px;border-radius:8px;font-size:14px;margin:0 0 14px}
 .load{text-align:center;padding:40px 0}.load b{font-family:'Great Vibes',cursive;font-size:44px;color:var(--verm);font-weight:400}
 .spin{width:54px;height:54px;border:5px solid #eadfc8;border-top-color:var(--verm);border-radius:50%;margin:20px auto;animation:g 1s linear infinite}@keyframes g{to{transform:rotate(360deg)}}
-</style></head><body><div class="wrap">
+</style><script src="utm.js"></script><!-- origem da visita (UTM), sem pixel --></head><body><div class="wrap">
 <div class="barra"><i id="bar"></i></div><div class="cont" id="cont">1 / 9</div>
 <!-- MODELO: quiz de 9 passos (8 do líder Correio Mágico + "o Noel pede", 10-12, opcional, salva noel_pede = slug ou "nenhum"). Campos alimentam montar_video.py roteiro(). PREVIEW_ENDPOINT e CHECKOUT_URL a definir. -->
 <form id="f">
 <div class="passo on"><h1>Como a criança se chama?</h1><p class="d">O Papai Noel vai chamar pelo nome no vídeo.</p>
-  <input name="nome" maxlength="20" placeholder="Ex.: Maria" required><p class="d" style="margin-bottom:8px">É menino ou menina?</p>
-  <div class="ops" data-campo="genero"><button type="button" data-v="m">👦 Menino</button><button type="button" data-v="f">👧 Menina</button></div><input type="hidden" name="genero" required></div>
+  <input name="nome" maxlength="20" placeholder="Ex.: Maria" required autocomplete="off" data-msg="Escreve o nome da criança pro Noel chamar 😊"><p class="d" style="margin-bottom:8px">É menino ou menina?</p>
+  <div class="ops" data-campo="genero"><button type="button" data-v="m">👦 Menino</button><button type="button" data-v="f">👧 Menina</button></div><input type="hidden" name="genero" required data-msg="Toca em Menino ou Menina pro Noel falar certinho."></div>
 <div class="passo"><h1>Quantos anos ela tem?</h1><p class="d">O Noel vai dizer como ela cresceu esse ano.</p>
-  <select name="idade" required><option value="">Escolha</option></select></div>
+  <select name="idade" required data-msg="Escolhe a idade da criança 🎂"><option value="">Escolha</option></select></div>
 <div class="passo"><h1>O que ela conquistou esse ano?</h1><p class="d">Os elfos vão contar isso pro Papai Noel.</p>
-  <div class="ex">Ex.: aprendeu a ler • largou a chupeta • andou de bicicleta sem rodinha</div><input name="conquista" maxlength="80" required></div>
-<div class="passo"><h1>Qual presente ela pediu?</h1><p class="d">O Noel vai dizer que os elfos já estão fazendo.</p><input name="pedido" maxlength="60" placeholder="Ex.: uma bicicleta rosa" required></div>
+  <div class="ex">Ex.: aprendeu a ler • largou a chupeta • andou de bicicleta sem rodinha</div><input name="conquista" maxlength="80" required autocomplete="off" data-msg="Conta uma conquista do ano, pode ser bem simples (ex.: aprendeu a ler)."></div>
+<div class="passo"><h1>Qual presente ela pediu?</h1><p class="d">O Noel vai dizer que os elfos já estão fazendo.</p><input name="pedido" maxlength="60" placeholder="Ex.: uma bicicleta rosa" required autocomplete="off" data-msg="Conta qual presente a criança pediu 🎁"></div>
 <div class="passo"><h1>Conta um segredinho 🤫</h1><p class="d">Aquele detalhe que faz a criança perguntar “como ele sabe?!”.</p>
   <div class="chips" style="display:flex;flex-wrap:wrap;gap:6px;margin:8px 0">
     <button type="button" class="chip" data-t="O bichinho dela se chama ">🐶 nome do bichinho</button>
@@ -55,26 +58,42 @@ textarea{min-height:90px;resize:vertical}.contador{font-size:12px;color:#7a6a58;
 <div class="passo"><h1>Quer colocar uma foto? (opcional)</h1><p class="d">Ela aparece no livro do Papai Noel. Rosto de frente, boa luz.</p><input type="file" name="foto" accept="image/*">
   <p class="cont">🔒 Nesta etapa a foto fica só no seu celular: ela não é enviada pra lugar nenhum.</p></div>
 <div class="passo"><h1>Como se fala o nome?</h1><p class="d">Pra o Noel não errar a pronúncia. Se for comum, pode pular.</p><input name="pronuncia" maxlength="30" placeholder="Ex.: Ísis = Í-sis"></div>
-<div class="passo"><h1>Pra onde mandamos o vídeo?</h1><p class="d">O link do vídeo completo chega aqui.</p>
-  <input name="responsavel" placeholder="Seu nome" required><input name="whatsapp" type="tel" placeholder="WhatsApp com DDD" required><input name="email" type="email" placeholder="E-mail" required>
-  <p class="cont">Usamos seus dados só pra entregar o vídeo.</p></div>
-<button class="btn" type="button" id="prox" disabled>Continuar</button><button class="voltar" type="button" id="volt" hidden>← voltar</button>
+<div class="passo"><h1>Pra onde mandamos o vídeo?</h1><p class="d">Só o WhatsApp é obrigatório.</p>
+  <label class="lb" for="qWhats">WhatsApp com DDD <span>pra te avisar quando o vídeo ficar pronto</span></label>
+  <input id="qWhats" name="whatsapp" type="tel" inputmode="tel" maxlength="20" placeholder="(44) 99999-9999" autocomplete="tel" required data-msg="Coloca seu WhatsApp com DDD, ex.: (44) 99999-9999. É só pra te avisar quando o vídeo ficar pronto 😊">
+  <label class="lb" for="qResp">Seu nome <span>(opcional)</span></label>
+  <input id="qResp" name="responsavel" maxlength="40" placeholder="Como podemos te chamar?" autocomplete="given-name">
+  <label class="lb" for="qEmail">E-mail <span>(opcional)</span></label>
+  <input id="qEmail" name="email" type="email" maxlength="80" placeholder="Se quiser receber por e-mail também" autocomplete="email" data-msg="Esse e-mail parece incompleto. Se preferir, pode deixar em branco.">
+  <p class="cont">🔒 Usamos seus dados só pra entregar o vídeo. Nada de spam.</p></div>
+<div class="aviso" id="aviso" role="alert" aria-live="polite" hidden></div><button class="btn" type="button" id="prox" aria-disabled="true">Continuar</button><button class="voltar" type="button" id="volt" hidden>← voltar</button>
 </form>
 <div id="gerando" class="load" hidden><div class="spin"></div><p>O Papai Noel está procurando no livro dele...</p><b id="nm"></b></div>
 <!-- links legais --><p style="font-size:12px;color:#7a6a58;text-align:center;margin:18px 0 0"><a href="privacidade.html" style="color:inherit">Privacidade</a> · <a href="termos.html" style="color:inherit">Termos de uso</a></p>
 </div>
 <script>
 const PREVIEW_ENDPOINT="PREVIEW_ENDPOINT"; // opcional/futuro: backend que gera a prévia. Hoje a prévia é 100% no navegador (previa.html), custo zero.
+const aviso=document.getElementById('aviso');
 const ps=[...document.querySelectorAll('.passo')],f=document.getElementById('f'),prox=document.getElementById('prox'),volt=document.getElementById('volt');let i=0;
 const sel=f.idade;for(let n=1;n<=12;n++)sel.add(new Option(n+(n>1?' anos':' ano'),n));
 document.querySelectorAll('.ops').forEach(o=>o.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;o.querySelectorAll('button').forEach(x=>x.classList.remove('sel'));b.classList.add('sel');f[o.dataset.campo].value=b.dataset.v;ok()}));
 f.segredinho.addEventListener('input',()=>cc.textContent=f.segredinho.value.length);
 document.querySelectorAll('.chip').forEach(c=>{c.style.cssText='border:1px solid #e8c9a0;background:#fff8ee;border-radius:999px;padding:6px 10px;font-size:13px;cursor:pointer';c.onclick=()=>{f.segredinho.value=c.dataset.t;f.segredinho.focus();cc.textContent=f.segredinho.value.length;}});
-function ok(){prox.disabled=![...ps[i].querySelectorAll('[required]')].every(x=>x.value.trim()&&x.checkValidity())}
+// Validação amigável: obrigatórios precisam de valor; opcionais preenchidos precisam estar certos (ex.: e-mail).
+const zapOk=v=>{let d=String(v||'').replace(/\D/g,'');if(d.length>=12&&d.indexOf('55')===0)d=d.slice(2);return /^[1-9]{2}9?\d{8}$/.test(d)};
+function falta(){for(const x of ps[i].querySelectorAll('input:not([type=file]),select,textarea')){const v=x.value.trim();
+  if(x.required&&!v)return x;if(v&&!x.checkValidity())return x;if(x.name==='whatsapp'&&v&&!zapOk(v))return x}return null}
+function ok(){const m=falta();prox.classList.toggle('off',!!m);prox.setAttribute('aria-disabled',m?'true':'false');ps[i].querySelectorAll('.erro').forEach(e=>{if(e!==m)e.classList.remove('erro')});if(!m)aviso.hidden=true;return !m}
+function avisa(x,semFoco){ps[i].querySelectorAll('.erro').forEach(e=>e.classList.remove('erro'));aviso.textContent=x.dataset.msg||'Falta só preencher este campo 😊';aviso.hidden=false;
+  if(x.type==='hidden'){const o=ps[i].querySelector('.ops');if(o)o.scrollIntoView({block:'center'})}else{x.classList.add('erro');if(!semFoco)x.focus()}}
 f.addEventListener('input',ok);
-function show(){const nq=(f.nome.value||'').trim();document.querySelectorAll('.nmq').forEach(e=>e.textContent=nq||(f.genero.value==='m'?'ele':'ela'));ps.forEach((p,k)=>p.classList.toggle('on',k===i));bar.style.width=((i+1)/ps.length*100)+'%';cont.textContent=(i+1)+' / '+ps.length;volt.hidden=i===0;prox.textContent=i===ps.length-1?'VER A PRÉVIA GRÁTIS 🎅':'Continuar';ok();window.scrollTo(0,0)}
+// máscara leve do WhatsApp (igual ao obrigado.html)
+f.whatsapp.addEventListener('input',function(){let d=this.value.replace(/\D/g,'');if(d.length>11&&d.indexOf('55')===0)return;d=d.slice(0,11);let v=d;
+  if(d.length>2)v='('+d.slice(0,2)+') '+d.slice(2);if(d.length>7)v='('+d.slice(0,2)+') '+d.slice(2,d.length-4)+'-'+d.slice(-4);this.value=v;ok()});
+['whatsapp','email'].forEach(n=>f[n].addEventListener('blur',()=>{const m=falta();if(m&&m===f[n]&&f[n].value.trim())avisa(m,true)}));
+function show(){aviso.hidden=true;const nq=(f.nome.value||'').trim();document.querySelectorAll('.nmq').forEach(e=>e.textContent=nq||(f.genero.value==='m'?'ele':'ela'));ps.forEach((p,k)=>p.classList.toggle('on',k===i));bar.style.width=((i+1)/ps.length*100)+'%';cont.textContent=(i+1)+' / '+ps.length;volt.hidden=i===0;prox.textContent=i===ps.length-1?'VER A PRÉVIA GRÁTIS 🎅':'Continuar';ok();window.scrollTo(0,0)}
 volt.onclick=()=>{if(i>0){i--;show()}};
-prox.onclick=async()=>{if(i<ps.length-1){i++;show();return}
+prox.onclick=async()=>{const m=falta();if(m){avisa(m);return}aviso.hidden=true;if(i<ps.length-1){i++;show();return}
   f.hidden=true;gerando.hidden=false;nm.textContent=f.nome.value;
   const d=new FormData(f);localStorage.setItem('pedido_noel',JSON.stringify(Object.fromEntries([...d].filter(([k])=>k!=='foto'))));
   // Prévia é gerada no navegador (previa.html lê o localStorage). Nada pessoal vai na URL.

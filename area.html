@@ -142,6 +142,9 @@ audio{width:100%;margin-top:8px}
 // Pasta onde ficam os pedidos (relativa a esta página ou URL absoluta).
 // Futuro (Supabase): 'https://<projeto>.supabase.co/functions/v1/area?t=' (termina em "=": o token é colado no fim). Ver entrega/supabase/schema.sql
 var BASE_PEDIDOS = 'pedidos/';
+// Modo AUTOMÁTICO (produção): URL da Edge Function "area" terminando em "?t=". Preenchido, ignora BASE_PEDIDOS
+// e recebe o manifest com links assinados do Storage privado. Vazio = modo estático (demo/revisão). Ver automacao/README-SETUP.md
+var AREA_API = '';   // ex.: 'https://abcd1234.supabase.co/functions/v1/area?t='
 // Número de suporte (só dígitos, 55 + DDD + número). PLACEHOLDER: o Gustavo define. Sem número válido, o link abre o WhatsApp sem destinatário.
 var SUPORTE_WHATSAPP = 'SUPORTE_WHATSAPP';
 // Trava de segurança: manifesto com revisao_humana:true e sem "revisado_por" aparece como "preparando".
@@ -174,6 +177,7 @@ var OFERTAS = [
   var tokenOk = /^[A-Za-z0-9_-]{4,80}$/.test(token);
 
   function urlManifesto(){
+    if(AREA_API) return AREA_API + encodeURIComponent(token);
     if(/[=]$/.test(BASE_PEDIDOS)) return BASE_PEDIDOS + encodeURIComponent(token);
     return BASE_PEDIDOS.replace(/\/?$/,'/') + encodeURIComponent(token) + '/manifest.json';
   }
@@ -253,7 +257,7 @@ var OFERTAS = [
       v.appendChild(el('source',{src:src, type:'video/mp4'}));
       v.load();
       $('video-titulo').textContent = '🎅 ' + (principal.titulo || 'O recado do Papai Noel');
-      $('video-baixar').href = src; $('video-baixar').setAttribute('download', nomeArquivo(principal, nome));
+      $('video-baixar').href = principal.download_url ? resolve(principal.download_url, base) : src; $('video-baixar').setAttribute('download', nomeArquivo(principal, nome));
       $('card-video').hidden = false;
     } else { $('card-video').hidden = true; }
 
@@ -266,7 +270,7 @@ var OFERTAS = [
       lista.appendChild(el('div',{'class':'item'},[
         el('span',{'class':'ic','aria-hidden':'true',text:icone(i)}),
         el('div',{'class':'tx'},[el('b',{text:i.titulo||'Presente do Noel'}), el('span',{text:desc})]),
-        el('a',{'class':'acao', href:src, target: t==='pdf' ? '_blank' : null, rel:'noopener', download: t==='pdf' ? null : nomeArquivo(i, nome), text: t==='pdf' ? 'Abrir' : 'Baixar'})
+        el('a',{'class':'acao', href:(t!=='pdf' && i.download_url) ? resolve(i.download_url, base) : src, target: t==='pdf' ? '_blank' : null, rel:'noopener', download: t==='pdf' ? null : nomeArquivo(i, nome), text: t==='pdf' ? 'Abrir' : 'Baixar'})
       ]));
       if(i===principal) return;
       if(t==='audio'){ lista.appendChild(el('audio',{controls:'', preload:'none', src:src})); }

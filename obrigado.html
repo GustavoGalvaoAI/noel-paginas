@@ -57,7 +57,7 @@ dl.resumo dt{font-weight:800;color:#7a6a58}dl.resumo dd{margin:0;word-break:brea
 .priv a{color:var(--verm);font-weight:700}
 [hidden]{display:none!important}
 </style>
-</head>
+<script src="utm.js"></script><!-- origem da visita (UTM), sem pixel --></head>
 <body>
 <header class="topo"><div class="wrap">
   <span class="ok">✔ Pagamento recebido</span>
@@ -78,6 +78,16 @@ dl.resumo dt{font-weight:800;color:#7a6a58}dl.resumo dd{margin:0;word-break:brea
   <input type="hidden" name="pacote" id="pacote" value="">
   <input type="hidden" name="ticto_ref" id="ticto_ref" value="">
   <input type="hidden" name="ticto_ref_param" id="ticto_ref_param" value="">
+  <!-- origem da visita (primeiro toque, vem de localStorage utm_noel via utm.js) -->
+  <input type="hidden" name="utm_source" id="utm_source" value="">
+  <input type="hidden" name="utm_medium" id="utm_medium" value="">
+  <input type="hidden" name="utm_campaign" id="utm_campaign" value="">
+  <input type="hidden" name="utm_content" id="utm_content" value="">
+  <input type="hidden" name="utm_term" id="utm_term" value="">
+  <input type="hidden" name="src" id="src" value="">
+  <input type="hidden" name="sck" id="sck" value="">
+  <input type="hidden" name="landing_em" id="landing_em" value="">
+  <input type="hidden" name="landing_pagina" id="landing_pagina" value="">
 
   <fieldset>
     <legend>🎄 Sobre a criança</legend>
@@ -188,6 +198,7 @@ dl.resumo dt{font-weight:800;color:#7a6a58}dl.resumo dd{margin:0;word-break:brea
 var SUPABASE_URL = '';
 var SUPABASE_KEY = '';   // chave pública (publishable "sb_publishable_..." ou anon legada). NUNCA a service_role/secret.
 var SUPABASE_TABELA = 'pedidos_form';
+var CUTUCAR_ENTREGA = true;   // automação: chama a Edge Function form-match depois de salvar (false = desliga)
 // (b) WhatsApp de suporte: só dígitos com 55 + DDD. PLACEHOLDER até o Gustavo definir o número da Encantolândia.
 var SUPORTE_WHATSAPP = 'SUPORTE_WHATSAPP';
 // Parâmetros que a Ticto (ou outro checkout) pode mandar no redirecionamento pra página de obrigado.
@@ -209,6 +220,10 @@ var PARAMS_REF = ['transaction','transaction_id','transaction_code','order','ord
   }
   // Tira a query da barra de endereço (se o checkout mandar e-mail/nome na URL, não fica no histórico nem é compartilhado sem querer)
   if(location.search && history.replaceState){ try{ history.replaceState(null, '', location.pathname + location.hash) }catch(e){} }
+
+  // origem da visita (UTM/src/sck) nos campos ocultos. utm.js já rodou no <head> e leu a URL antes do replaceState acima.
+  var UTM_CAMPOS = ['utm_source','utm_medium','utm_campaign','utm_content','utm_term','src','sck','landing_em','landing_pagina'];
+  try{ var uo = (window.UTM_NOEL && window.UTM_NOEL.get()) || {}; UTM_CAMPOS.forEach(function(k){ $(k).value = uo[k] || '' }) }catch(e){}
 
   // contador do segredinho
   document.querySelectorAll('[data-conta]').forEach(function(t){
@@ -242,6 +257,23 @@ var PARAMS_REF = ['transaction','transaction_id','transaction_code','order','ord
     if(d.length>7) f = '('+d.slice(0,2)+') '+d.slice(2, d.length-4)+'-'+d.slice(-4);
     this.value = f;
   });
+
+  // Resto do quiz (mesmo aparelho, localStorage pedido_noel): preenche só campos vazios. Tudo continua editável.
+  try{
+    var pq = JSON.parse(localStorage.getItem('pedido_noel')||'{}') || {};
+    var PRE = {nome1:'nome', pron1:'pronuncia', gen1:'genero', idade1:'idade', pedido1:'pedido', seg1:'segredinho', resp:'responsavel', whats:'whatsapp', email:'email'};
+    Object.keys(PRE).forEach(function(id){
+      var el = $(id), v = String(pq[PRE[id]]||'').trim();
+      if(!el || !v || el.value) return;
+      if(id==='gen1' && v!=='m' && v!=='f') return;
+      if(id==='idade1' && !/^\d{1,2}$/.test(v)) return;
+      el.value = v.slice(0, el.maxLength>0 ? el.maxLength : 120);
+      if(id==='whats') el.dispatchEvent(new Event('input'));
+    });
+    if(!$('seg1').value && pq.conquista){ $('seg1').value = String(pq.conquista).trim().slice(0,120) }
+    $('seg1').dispatchEvent(new Event('input'));
+    nomeRotulo();
+  }catch(e){}
 
   function limpo(s){ return String(s||'').replace(/\s+/g,' ').trim() }
   function digitos(s){ var d = String(s||'').replace(/\D/g,''); if(d.length>=12 && d.indexOf('55')===0) d = d.slice(2); return d }
@@ -286,7 +318,16 @@ var PARAMS_REF = ['transaction','transaction_id','transaction_code','order','ord
       responsavel_nome: limpo($('resp').value),
       whatsapp: digitos($('whats').value),
       email: limpo($('email').value).toLowerCase(),
-      consentimento: $('consent').checked
+      consentimento: $('consent').checked,
+      utm_source: $('utm_source').value || null,
+      utm_medium: $('utm_medium').value || null,
+      utm_campaign: $('utm_campaign').value || null,
+      utm_content: $('utm_content').value || null,
+      utm_term: $('utm_term').value || null,
+      src: $('src').value || null,
+      sck: $('sck').value || null,
+      landing_em: $('landing_em').value || null,
+      landing_pagina: $('landing_pagina').value || null
     };
   }
   function textoWhats(d){
@@ -307,6 +348,8 @@ var PARAMS_REF = ['transaction','transaction_id','transaction_code','order','ord
       '✉️ E-mail: ' + d.email
     ]);
     if(d.ticto_ref) l.push('🧾 Pedido: ' + d.ticto_ref);
+    var orig = [d.utm_source, d.utm_campaign, d.src].filter(Boolean).join(' · ');
+    if(orig) l.push('ref: ' + orig);
     l.push('', '✅ Autorizo o uso destas informações só para criar o recado.');
     return l.join('\n');
   }
@@ -344,7 +387,13 @@ var PARAMS_REF = ['transaction','transaction_id','transaction_code','order','ord
     var t = ctrl ? setTimeout(function(){ ctrl.abort() }, 15000) : null;
     return fetch(SUPABASE_URL.replace(/\/$/,'') + '/rest/v1/' + SUPABASE_TABELA, {
       method:'POST', headers:h, body:JSON.stringify(d), credentials:'omit', signal: ctrl ? ctrl.signal : undefined
-    }).then(function(r){ if(t) clearTimeout(t); if(!r.ok) throw new Error('HTTP '+r.status); });
+    }).then(function(r){ if(t) clearTimeout(t); if(!r.ok) throw new Error('HTTP '+r.status); cutucarEntrega(); });
+  }
+  // Automação (automacao/README-SETUP.md): avisa a Edge Function form-match que chegou formulário -> dispara o render na hora.
+  // Sem corpo e sem ler a resposta (no-cors): se falhar, o pg_cron do Supabase pega em até 1 minuto.
+  function cutucarEntrega(){
+    if(!CUTUCAR_ENTREGA) return;
+    try{ fetch(SUPABASE_URL.replace(/\/$/,'') + '/functions/v1/form-match', {method:'POST', body:'{}', mode:'no-cors', keepalive:true, credentials:'omit'}).catch(function(){}); }catch(e){}
   }
 
   $('form').addEventListener('submit', function(ev){
