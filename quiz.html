@@ -14,14 +14,15 @@ input,textarea,select{width:100%;font:inherit;font-size:18px;padding:14px;border
 textarea{min-height:90px;resize:vertical}.contador{font-size:12px;color:#7a6a58;text-align:right;margin-top:-8px}
 .ops{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 0 14px}.ops button{font:inherit;font-size:18px;padding:16px;border-radius:12px;border:2px solid #e2d4b8;background:#fff;cursor:pointer}
 .ops button.sel{border-color:var(--verm);background:#fdeeee;font-weight:800}
+.ops.pede button{font-size:15px;padding:12px 10px;line-height:1.25;text-align:left}.ops.pede button:last-child{grid-column:1/-1;text-align:center}
 .btn{display:block;width:100%;padding:17px;border:0;border-radius:14px;background:linear-gradient(180deg,#2ea35f,#1d7a44);color:#fff;font:inherit;font-weight:800;font-size:18px;cursor:pointer;box-shadow:0 6px 0 #135631}
 .btn:disabled{opacity:.45;cursor:not-allowed}.voltar{background:none;border:0;color:#7a6a58;font:inherit;margin-top:14px;cursor:pointer}
 .ex{background:#fff;border-left:4px solid var(--ouro);padding:10px 12px;border-radius:8px;font-size:14px;margin:0 0 14px}
 .load{text-align:center;padding:40px 0}.load b{font-family:'Great Vibes',cursive;font-size:44px;color:var(--verm);font-weight:400}
 .spin{width:54px;height:54px;border:5px solid #eadfc8;border-top-color:var(--verm);border-radius:50%;margin:20px auto;animation:g 1s linear infinite}@keyframes g{to{transform:rotate(360deg)}}
 </style></head><body><div class="wrap">
-<div class="barra"><i id="bar"></i></div><div class="cont" id="cont">1 / 8</div>
-<!-- MODELO: quiz de 8 passos do líder (Correio Mágico). Campos alimentam montar_video.py roteiro(). PREVIEW_ENDPOINT e CHECKOUT_URL a definir. -->
+<div class="barra"><i id="bar"></i></div><div class="cont" id="cont">1 / 9</div>
+<!-- MODELO: quiz de 9 passos (8 do líder Correio Mágico + "o Noel pede", 10-12, opcional, salva noel_pede = slug ou "nenhum"). Campos alimentam montar_video.py roteiro(). PREVIEW_ENDPOINT e CHECKOUT_URL a definir. -->
 <form id="f">
 <div class="passo on"><h1>Como a criança se chama?</h1><p class="d">O Papai Noel vai chamar pelo nome no vídeo.</p>
   <input name="nome" maxlength="20" placeholder="Ex.: Maria" required><p class="d" style="margin-bottom:8px">É menino ou menina?</p>
@@ -40,7 +41,19 @@ textarea{min-height:90px;resize:vertical}.contador{font-size:12px;color:#7a6a58;
   </div>
   <div class="ex">Toque num exemplo e complete. Se não lembrar de nada, pode pular: o Noel fala da conquista do ano.</div>
   <textarea name="segredinho" maxlength="120"></textarea><div class="contador"><span id="cc">0</span>/120</div></div>
-<div class="passo"><h1>Quer colocar uma foto? (opcional)</h1><p class="d">Ela aparece no livro do Papai Noel. Rosto de frente, boa luz.</p><input type="file" name="foto" accept="image/*"></div>
+<div class="passo"><h1 id="pedeTit">Quer que o Papai Noel peça alguma coisa pra <span class="nmq">ela</span>?</h1><p class="d">Opcional. O Noel pede com jeitinho, sem bronca, e diz que confia muito. Escolha uma:</p>
+  <div class="ops pede" data-campo="noel_pede">
+    <button type="button" data-v="largar-a-chupeta">🍼 Largar a chupeta</button>
+    <button type="button" data-v="parar-de-fazer-birra">😤 Parar de fazer birra</button>
+    <button type="button" data-v="comer-direitinho">🥦 Comer direitinho</button>
+    <button type="button" data-v="dormir-na-hora">😴 Dormir na hora</button>
+    <button type="button" data-v="obedecer-mamae-papai">🤝 Obedecer a mamãe e o papai</button>
+    <button type="button" data-v="largar-celular-tablet">📱 Largar um pouco o celular/tablet</button>
+    <button type="button" data-v="escovar-os-dentes">🪥 Escovar os dentes</button>
+    <button type="button" data-v="nenhum" class="sel">✨ Não precisa, só carinho</button>
+  </div><input type="hidden" name="noel_pede" value="nenhum"></div>
+<div class="passo"><h1>Quer colocar uma foto? (opcional)</h1><p class="d">Ela aparece no livro do Papai Noel. Rosto de frente, boa luz.</p><input type="file" name="foto" accept="image/*">
+  <p class="cont">🔒 Nesta etapa a foto fica só no seu celular: ela não é enviada pra lugar nenhum.</p></div>
 <div class="passo"><h1>Como se fala o nome?</h1><p class="d">Pra o Noel não errar a pronúncia. Se for comum, pode pular.</p><input name="pronuncia" maxlength="30" placeholder="Ex.: Ísis = Í-sis"></div>
 <div class="passo"><h1>Pra onde mandamos o vídeo?</h1><p class="d">O link do vídeo completo chega aqui.</p>
   <input name="responsavel" placeholder="Seu nome" required><input name="whatsapp" type="tel" placeholder="WhatsApp com DDD" required><input name="email" type="email" placeholder="E-mail" required>
@@ -48,9 +61,10 @@ textarea{min-height:90px;resize:vertical}.contador{font-size:12px;color:#7a6a58;
 <button class="btn" type="button" id="prox" disabled>Continuar</button><button class="voltar" type="button" id="volt" hidden>← voltar</button>
 </form>
 <div id="gerando" class="load" hidden><div class="spin"></div><p>O Papai Noel está procurando no livro dele...</p><b id="nm"></b></div>
+<!-- links legais --><p style="font-size:12px;color:#7a6a58;text-align:center;margin:18px 0 0"><a href="privacidade.html" style="color:inherit">Privacidade</a> · <a href="termos.html" style="color:inherit">Termos de uso</a></p>
 </div>
 <script>
-const PREVIEW_ENDPOINT="PREVIEW_ENDPOINT"; // backend que gera a prévia (voz Nicholas via API + montar_video.py)
+const PREVIEW_ENDPOINT="PREVIEW_ENDPOINT"; // opcional/futuro: backend que gera a prévia. Hoje a prévia é 100% no navegador (previa.html), custo zero.
 const ps=[...document.querySelectorAll('.passo')],f=document.getElementById('f'),prox=document.getElementById('prox'),volt=document.getElementById('volt');let i=0;
 const sel=f.idade;for(let n=1;n<=12;n++)sel.add(new Option(n+(n>1?' anos':' ano'),n));
 document.querySelectorAll('.ops').forEach(o=>o.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;o.querySelectorAll('button').forEach(x=>x.classList.remove('sel'));b.classList.add('sel');f[o.dataset.campo].value=b.dataset.v;ok()}));
@@ -58,12 +72,15 @@ f.segredinho.addEventListener('input',()=>cc.textContent=f.segredinho.value.leng
 document.querySelectorAll('.chip').forEach(c=>{c.style.cssText='border:1px solid #e8c9a0;background:#fff8ee;border-radius:999px;padding:6px 10px;font-size:13px;cursor:pointer';c.onclick=()=>{f.segredinho.value=c.dataset.t;f.segredinho.focus();cc.textContent=f.segredinho.value.length;}});
 function ok(){prox.disabled=![...ps[i].querySelectorAll('[required]')].every(x=>x.value.trim()&&x.checkValidity())}
 f.addEventListener('input',ok);
-function show(){ps.forEach((p,k)=>p.classList.toggle('on',k===i));bar.style.width=((i+1)/ps.length*100)+'%';cont.textContent=(i+1)+' / '+ps.length;volt.hidden=i===0;prox.textContent=i===ps.length-1?'VER A PRÉVIA GRÁTIS 🎅':'Continuar';ok();window.scrollTo(0,0)}
+function show(){const nq=(f.nome.value||'').trim();document.querySelectorAll('.nmq').forEach(e=>e.textContent=nq||(f.genero.value==='m'?'ele':'ela'));ps.forEach((p,k)=>p.classList.toggle('on',k===i));bar.style.width=((i+1)/ps.length*100)+'%';cont.textContent=(i+1)+' / '+ps.length;volt.hidden=i===0;prox.textContent=i===ps.length-1?'VER A PRÉVIA GRÁTIS 🎅':'Continuar';ok();window.scrollTo(0,0)}
 volt.onclick=()=>{if(i>0){i--;show()}};
 prox.onclick=async()=>{if(i<ps.length-1){i++;show();return}
   f.hidden=true;gerando.hidden=false;nm.textContent=f.nome.value;
   const d=new FormData(f);localStorage.setItem('pedido_noel',JSON.stringify(Object.fromEntries([...d].filter(([k])=>k!=='foto'))));
+  // Prévia é gerada no navegador (previa.html lê o localStorage). Nada pessoal vai na URL.
+  // Só chama backend se um dia PREVIEW_ENDPOINT virar uma URL real (https://...).
+  if(!/^https:\/\//.test(PREVIEW_ENDPOINT)){setTimeout(()=>location.href='previa.html',2200);return}
   try{const r=await fetch(PREVIEW_ENDPOINT,{method:'POST',body:d});const j=await r.json();location.href='previa.html?id='+encodeURIComponent(j.id)}
-  catch(e){setTimeout(()=>location.href='previa.html?demo=1',2500)}};
+  catch(e){setTimeout(()=>location.href='previa.html',2200)}};
 show();
 </script></body></html>

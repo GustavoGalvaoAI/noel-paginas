@@ -1,39 +1,364 @@
-<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex">
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
 <meta name="theme-color" content="#8E141C"><title>Encantolândia · Cantinho da família</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
 <style>
-:root{--verm:#B3202A;--verm2:#8E141C;--ouro:#D4A437;--verde:#1F5A3A;--creme:#FBF6EA;--tinta:#2B1D14}
-*{box-sizing:border-box}body{margin:0;font-family:Nunito,system-ui,sans-serif;background:var(--creme);color:var(--tinta)}
-.top{background:linear-gradient(160deg,var(--verm2),#3a0b10);color:#fff;padding:22px 20px 26px;border-radius:0 0 26px 26px}
-.top small{color:var(--ouro);font-weight:800;letter-spacing:.06em;text-transform:uppercase;font-size:12px}.top h1{margin:6px 0 0;font-size:24px}.top h1 em{font-family:'Great Vibes';font-style:normal;color:var(--ouro);font-size:1.4em;font-weight:400}
-.wrap{max-width:520px;margin:0 auto;padding:18px 18px 90px}
+:root{--verm:#B3202A;--verm2:#8E141C;--ouro:#D4A437;--verde:#1F5A3A;--creme:#FBF6EA;--tinta:#2B1D14;--suave:#7a6a58}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:12px}
+body{margin:0;font-family:Nunito,system-ui,sans-serif;background:var(--creme);color:var(--tinta);-webkit-tap-highlight-color:transparent}
+a{color:inherit}
+.top{background:linear-gradient(160deg,var(--verm2),#3a0b10);color:#fff;padding:calc(20px + env(safe-area-inset-top)) 20px 26px;border-radius:0 0 26px 26px}
+.top .in{max-width:520px;margin:0 auto}
+.top small{color:var(--ouro);font-weight:800;letter-spacing:.06em;text-transform:uppercase;font-size:12px}
+.top h1{margin:6px 0 0;font-size:24px;line-height:1.25}.top h1 em{font-family:'Great Vibes',cursive;font-style:normal;color:var(--ouro);font-size:1.4em;font-weight:400}
+.top p{margin:6px 0 0;font-size:14px;opacity:.85}
+.wrap{max-width:520px;margin:0 auto;padding:18px 18px calc(96px + env(safe-area-inset-bottom))}
 .card{background:#fff;border-radius:18px;padding:16px;margin:0 0 14px;box-shadow:0 4px 16px rgba(60,20,10,.07)}
-.card h2{font-size:17px;margin:0 0 10px}video{width:100%;border-radius:12px;aspect-ratio:9/16;max-height:60vh;background:#000}
-.row{display:flex;gap:10px}.btn{flex:1;display:block;text-align:center;padding:13px;border-radius:12px;background:var(--verde);color:#fff;font-weight:800;text-decoration:none}.btn.alt{background:#f2e8d4;color:var(--tinta)}
-.item{display:flex;align-items:center;gap:12px;padding:10px 0;border-top:1px solid #f0e6d2}.item:first-of-type{border:0}.ic{font-size:26px}.item div{flex:1}.item b{display:block}.item span{font-size:13px;color:#7a6a58}.item a{font-weight:800;color:var(--verm);text-decoration:none}
-.oferta{border:2px dashed var(--ouro)}.preco{font-weight:800;color:var(--verm)}
-.prox{display:grid;grid-template-columns:1fr 1fr;gap:10px}.prox .card{margin:0;text-align:center;padding:14px 10px}.prox .ic{font-size:34px}.tag{font-size:11px;background:#f2e8d4;border-radius:10px;padding:2px 8px}
-.nav{position:fixed;left:0;right:0;bottom:0;background:#fff;display:flex;justify-content:space-around;padding:10px 0 14px;box-shadow:0 -4px 14px rgba(0,0,0,.06);font-size:12px;text-align:center}.nav b{display:block;font-size:20px}
+.card h2{font-size:17px;margin:0 0 10px}
+h2.sec{font-size:17px;margin:22px 4px 10px}
+video{display:block;width:100%;border-radius:12px;aspect-ratio:9/16;max-height:62vh;background:#000;object-fit:contain}
+audio{width:100%;margin-top:8px}
+.row{display:flex;gap:10px;margin-top:10px}
+.btn{flex:1;display:block;text-align:center;padding:13px 10px;border-radius:12px;background:var(--verde);color:#fff;text-decoration:none;border:0;font:800 15px Nunito,sans-serif;cursor:pointer}
+.btn.alt{background:#f2e8d4;color:var(--tinta)}
+.btn.avos{margin-top:12px;background:linear-gradient(180deg,#2fd06a,#1ea952);font-size:17px;padding:15px 10px;box-shadow:0 4px 0 #137a3a}
+.avos-nota{font-size:12.5px;color:var(--suave);text-align:center;margin:8px 4px 0;line-height:1.35}
+.item{display:flex;align-items:center;gap:12px;padding:12px 0;border-top:1px solid #f0e6d2}
+.item:first-of-type{border-top:0}
+.ic{font-size:26px;width:34px;text-align:center;flex:none}
+.item .tx{flex:1;min-width:0}.item b{display:block;line-height:1.25}.item .tx>span{display:block;font-size:13px;line-height:1.35;color:var(--suave);margin-top:2px}
+.acao{font-weight:800;color:var(--verm);text-decoration:none;white-space:nowrap;padding:8px 2px}
+.dono{font-size:12px;font-weight:800;color:var(--verde);background:#e5f2ea;border-radius:10px;padding:3px 9px;white-space:nowrap}
+.oferta{border:2px dashed var(--ouro)}
+.oferta .sub{font-size:13px;color:var(--suave);margin:-4px 0 6px}
+.preco{display:inline-block;font-weight:800;color:#fff;background:var(--verm);border-radius:10px;padding:8px 11px;text-decoration:none;white-space:nowrap;font-size:14px}
+.bloq{opacity:.75}.bloq .preco{background:#cbbfa8}
+.extra{border-top:1px solid #f0e6d2;padding-top:12px;margin-top:4px}
+.extra video{max-height:50vh}
+.prox{display:grid;grid-template-columns:1fr 1fr;gap:10px}.prox .card{margin:0;text-align:center;padding:14px 10px}.prox .ic{font-size:34px;width:auto;margin-bottom:4px}
+.prox b{font-size:14px}
+.tag{display:inline-block;margin-top:6px;font-size:11px;background:#f2e8d4;border-radius:10px;padding:2px 8px}
+.ajuda{text-align:center;font-size:13px;color:var(--suave);margin:18px 0 0}.ajuda a{color:var(--verm);font-weight:800}
+.nav{position:fixed;left:0;right:0;bottom:0;background:#fff;display:flex;justify-content:space-around;padding:8px 0 calc(10px + env(safe-area-inset-bottom));box-shadow:0 -4px 14px rgba(0,0,0,.06);font-size:12px;text-align:center;z-index:5}
+.nav a{text-decoration:none;color:var(--suave);font-weight:700;min-width:72px;padding:2px 6px}
+.nav a.on{color:var(--verm)}
+.nav b{display:block;font-size:20px;line-height:1.3}
+/* estados */
+.estado{text-align:center;padding:26px 18px}
+.estado .grande{font-size:54px;line-height:1}
+.estado h2{font-size:20px;margin:12px 0 8px}
+.estado p{margin:0 0 10px;color:#5b4a3a;line-height:1.5}
+.estado .btn{margin-top:12px;width:100%}
+.elfos{display:inline-block;animation:pula 1.4s ease-in-out infinite}
+@keyframes pula{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+.esq{background:linear-gradient(90deg,#f2e8d4 25%,#faf3e4 50%,#f2e8d4 75%);background-size:200% 100%;animation:brilho 1.3s linear infinite;border-radius:12px}
+@keyframes brilho{to{background-position:-200% 0}}
+.barra{height:8px;border-radius:8px;background:#f2e8d4;overflow:hidden;margin:14px auto 10px;max-width:260px}
+.barra i{display:block;height:100%;width:40%;background:linear-gradient(90deg,var(--ouro),var(--verm));border-radius:8px;animation:vai 2.2s ease-in-out infinite}
+@keyframes vai{0%{margin-left:-40%}100%{margin-left:100%}}
+.mini{font-size:13px;color:var(--suave)}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){.elfos,.esq,.barra i{animation:none}}
 </style></head><body>
-<!-- PROTÓTIPO área da família (estilo app/PWA). Acesso por link mágico no WhatsApp (?p=CODIGO), sem senha. Dados virão do backend (Supabase free). -->
-<header class="top"><small>Encantolândia · Cantinho da família</small><h1>Oi, família da <em id="nome">Maria</em></h1></header>
-<div class="wrap">
- <div class="card"><h2>🎅 O recado do Papai Noel</h2><video controls playsinline poster="poster.jpg"><source src="demo.mp4" type="video/mp4"></video>
-  <div class="row" style="margin-top:10px"><a class="btn" href="demo.mp4" download>Baixar vídeo</a><a class="btn alt" id="zap" href="#">Mandar pros avós</a></div></div>
- <div class="card"><h2>🎁 Seus presentes</h2>
-  <div class="item"><span class="ic">📜</span><div><b>Certificado de Criança Bem-Comportada</b><span>PDF pra imprimir</span></div><a href="#">Abrir</a></div>
-  <div class="item"><span class="ic">✉️</span><div><b>Carta do Papai Noel</b><span>Com o nome dela</span></div><a href="#">Abrir</a></div></div>
- <div class="card oferta"><h2>✨ Só pra quem já é da família</h2>
-  <div class="item"><span class="ic">📞</span><div><b>Ligação do Papai Noel</b><span>Áudio de 30s no WhatsApp da mamãe</span></div><a href="https://payment.ticto.app/O4BAAC0EB" class="preco">R$ 14,90</a></div>
-  <div class="item"><span class="ic">🧒</span><div><b>Vídeo pro irmãozinho</b><span>Mesmo Noel, outro nome</span></div><a href="#" class="preco">R$ 12,90</a></div>
-  <div class="item"><span class="ic">✂️</span><div><b>Kit Mágico de Natal</b><span>Pegadas do Noel, etiquetas, colorir</span></div><a href="#" class="preco">R$ 7,90</a></div></div>
- <!-- ESPAÇO CROSS-SELL: produto exclusivo bloqueado (definir depois; provável assinatura). Gustavo 08-12. -->
- <div class="card" style="position:relative;opacity:.92;border:2px solid var(--ouro)"><h2>🔒 Cantinho Secreto do Magiquinho</h2><p style="margin:6px 0 10px;font-size:14px">Um presente exclusivo pra quem já é da família Encantolândia. Em breve aqui.</p><a class="btn alt" href="#" aria-disabled="true">Desbloquear</a></div>
- <h2 style="font-size:17px;margin:20px 4px 10px">🌈 Vem aí</h2>
- <div class="prox"><div class="card"><div class="ic">🐰</div><b>Recado do Coelhinho</b><br><span class="tag">Páscoa</span></div>
-  <div class="card"><div class="ic">🎂</div><b>Parabéns de personagem</b><br><span class="tag">Aniversário</span></div></div>
-</div>
-<nav class="nav"><a><b>🏠</b>Início</a><a><b>🎁</b>Presentes</a><a><b>✨</b>Novidades</a></nav>
-<script>const q=new URLSearchParams(location.search);if(q.get('n'))nome.textContent=q.get('n');
-zap.href='https://wa.me/?text='+encodeURIComponent('Olha o recado que o Papai Noel mandou! 🎅 '+location.href);</script>
+<!--
+  ÁREA DA FAMÍLIA v2 (10/12/2026). Acesso por link mágico no WhatsApp: area.html?t=<token>
+  - Só o token vai na URL (nunca nome da criança). O token é o nome da pasta pedidos/<token>/ gerada pelo pipeline (entregar_pedido.py).
+  - Lê pedidos/<token>/manifest.json. Formato e operação: entrega/RUNBOOK-primeiras-vendas.md.
+  - Versão anterior (mock estático): area.html.bak
+-->
+<header class="top"><div class="in"><small>Encantolândia · Cantinho da família</small><h1 id="titulo">Oi, família! <em>✨</em></h1><p id="subtitulo" hidden></p></div></header>
+
+<main class="wrap" id="app">
+  <!-- carregando -->
+  <section id="st-carregando">
+    <div class="card"><div class="esq" style="aspect-ratio:9/12;max-height:52vh"></div><div class="row"><div class="esq" style="flex:1;height:44px"></div><div class="esq" style="flex:1;height:44px"></div></div></div>
+    <p class="estado" style="padding:4px"><span class="elfos">🧝</span> Os elfos estão buscando seus presentes…</p>
+  </section>
+
+  <!-- preparando (manifesto ainda não existe ou status pendente) -->
+  <section id="st-preparando" hidden>
+    <div class="card estado">
+      <div class="grande"><span class="elfos">🧝</span>🎁</div>
+      <h2 id="prep-titulo">Seu vídeo está sendo preparado pelos elfos</h2>
+      <p>O Papai Noel já recebeu tudo o que você contou. O Magiquinho e os elfos estão caprichando no recado, e ele fica pronto <b>em até 12 horas</b>.</p>
+      <div class="barra"><i></i></div>
+      <p class="mini">Assim que ficar pronto, avisamos no seu WhatsApp. Pode fechar esta página: este mesmo link vai abrir tudo.</p>
+      <button class="btn alt" type="button" data-recarregar>Ver se já ficou pronto</button>
+    </div>
+    <p class="ajuda">Já faz mais de 12 horas? <a class="link-suporte" href="#" target="_blank" rel="noopener">Fale com a gente no WhatsApp</a></p>
+  </section>
+
+  <!-- erro -->
+  <section id="st-erro" hidden>
+    <div class="card estado">
+      <div class="grande">❄️</div>
+      <h2 id="erro-titulo">Ops, deu uma nevasca por aqui</h2>
+      <p id="erro-texto">Não conseguimos abrir o seu cantinho agora. Confira sua internet e tente de novo.</p>
+      <button class="btn" type="button" data-recarregar>Tentar de novo</button>
+    </div>
+    <p class="ajuda">Continua sem abrir? <a class="link-suporte" href="#" target="_blank" rel="noopener">Chame a gente no WhatsApp</a></p>
+  </section>
+
+  <!-- conteúdo -->
+  <section id="st-pronto" hidden>
+    <div id="inicio">
+      <div class="card" id="card-video" hidden>
+        <h2 id="video-titulo">🎅 O recado do Papai Noel</h2>
+        <video id="video" controls playsinline preload="metadata"></video>
+        <a class="btn avos" id="compartilhar" href="https://wa.me/" target="_blank" rel="noopener">💌 Mandar pros avós</a>
+        <p class="avos-nota">É o link deste cantinho: quem receber vê o vídeo e os presentes de vocês.</p>
+        <div class="row"><a class="btn alt" id="video-baixar" download>⬇️ Baixar vídeo</a></div>
+      </div>
+    </div>
+
+    <div class="card" id="presentes">
+      <h2>🎁 Seus presentes</h2>
+      <div id="lista"></div>
+    </div>
+
+    <div class="card oferta" id="ofertas-card" hidden>
+      <h2>✨ Só pra quem já é da família</h2>
+      <p class="sub">Mais magia pro Natal de vocês, com preço de família.</p>
+      <div id="ofertas"></div>
+    </div>
+
+    <div id="novidades">
+      <h2 class="sec">🌈 Vem aí</h2>
+      <div class="prox">
+        <div class="card"><div class="ic">🐰</div><b>Recado do Coelhinho</b><br><span class="tag">Páscoa</span></div>
+        <div class="card"><div class="ic">🎂</div><b>Parabéns de personagem</b><br><span class="tag">Aniversário</span></div>
+      </div>
+      <p class="ajuda">Ficou alguma dúvida? <a class="link-suporte" href="#" target="_blank" rel="noopener">Fale com a gente no WhatsApp</a></p>
+    </div>
+  </section>
+<!-- links legais --><p style="font-size:12px;color:#7a6a58;text-align:center;margin:18px 0 0"><a href="privacidade.html" style="color:inherit">Privacidade</a> · <a href="termos.html" style="color:inherit">Termos de uso</a></p>
+</main>
+
+<nav class="nav" id="nav" hidden><a href="#inicio" class="on"><b>🏠</b>Início</a><a href="#presentes"><b>🎁</b>Presentes</a><a href="#novidades"><b>✨</b>Novidades</a></nav>
+
+<script>
+/* ================== CONFIG ================== */
+// Pasta onde ficam os pedidos (relativa a esta página ou URL absoluta).
+// Futuro (Supabase): 'https://<projeto>.supabase.co/functions/v1/area?t=' (termina em "=": o token é colado no fim). Ver entrega/supabase/schema.sql
+var BASE_PEDIDOS = 'pedidos/';
+// Número de suporte (só dígitos, 55 + DDD + número). PLACEHOLDER: o Gustavo define. Sem número válido, o link abre o WhatsApp sem destinatário.
+var SUPORTE_WHATSAPP = 'SUPORTE_WHATSAPP';
+// Trava de segurança: manifesto com revisao_humana:true e sem "revisado_por" aparece como "preparando".
+var BLOQUEAR_SE_REVISAO_PENDENTE = true;
+// Ofertas (cross-sell). Trocar os links pelos checkouts da Ticto.
+// "chaves" = valores de "comprados" no manifesto que contam como já comprado.
+var OFERTAS = [
+  {id:'ligacao', ic:'📞', titulo:'Ligação do Papai Noel', desc:'Áudio de ligação com o nome da criança', preco:'R$ 14,90', link:'TICTO_LINK_LIGACAO', chaves:['upsell_ligacao','downsell_ligacao','ligacao'], tipoItem:'audio'},
+  {id:'irmao', ic:'🧒', titulo:'Vídeo pro irmãozinho', desc:'Mesmo Noel, outro nome, outro segredinho', preco:'R$ 12,90', link:'TICTO_LINK_IRMAO', chaves:['upsell_irmao','irmao'], arquivoItem:'video-irmao'},
+  {id:'foto', ic:'📖', titulo:'Foto no Livro + Cartinha', desc:'A criança dentro do Livro Encantado do Noel', preco:'R$ 9,90', link:'TICTO_LINK_FOTO', chaves:['bump_foto','foto']},
+  {id:'kit', ic:'✂️', titulo:'Kit Mágico para Imprimir', desc:'Caixinha Mágica, passaporte do Polo Norte e mais', preco:'R$ 7,90', link:'TICTO_LINK_KIT', chaves:['bump_kit','kit','caixinha'], arquivoItem:'caixinha'},
+  {id:'secreto', ic:'🔒', titulo:'Cantinho Secreto do Magiquinho', desc:'Uma surpresa nova pra família, em breve', preco:'Em breve', link:'', chaves:['secreto'], bloqueado:true}
+];
+/* ============================================ */
+
+(function(){
+  var $ = function(id){return document.getElementById(id)};
+  var estados = ['st-carregando','st-preparando','st-erro','st-pronto'];
+  function mostra(id){estados.forEach(function(e){$(e).hidden = (e!==id)}); $('nav').hidden = (id!=='st-pronto'); window.scrollTo(0,0)}
+
+  // suporte
+  var temSuporte = /^\d{10,15}$/.test(SUPORTE_WHATSAPP);
+  var linkSuporte = 'https://wa.me/' + (temSuporte ? SUPORTE_WHATSAPP : '') + '?text=' + encodeURIComponent('Oi! Preciso de ajuda com o meu Cantinho da Família da Encantolândia.');
+  document.querySelectorAll('.link-suporte').forEach(function(a){a.href = linkSuporte});
+  if(!temSuporte) console.warn('[area] SUPORTE_WHATSAPP não configurado');
+
+  document.querySelectorAll('[data-recarregar]').forEach(function(b){b.addEventListener('click',function(){carregar(true)})});
+
+  var token = (new URLSearchParams(location.search).get('t')||'').trim();
+  var tokenOk = /^[A-Za-z0-9_-]{4,80}$/.test(token);
+
+  function urlManifesto(){
+    if(/[=]$/.test(BASE_PEDIDOS)) return BASE_PEDIDOS + encodeURIComponent(token);
+    return BASE_PEDIDOS.replace(/\/?$/,'/') + encodeURIComponent(token) + '/manifest.json';
+  }
+  function resolve(arq, base){
+    if(!arq || typeof arq!=='string') return '';
+    if(/^\s*(javascript|data|vbscript):/i.test(arq)) return '';
+    try{ return new URL(arq, base).href }catch(e){ return '' }
+  }
+  function el(tag, attrs, filhos){
+    var n = document.createElement(tag);
+    for(var k in (attrs||{})){ if(k==='text') n.textContent = attrs[k]; else if(attrs[k]!=null) n.setAttribute(k, attrs[k]); }
+    (filhos||[]).forEach(function(f){ if(f) n.appendChild(f) });
+    return n;
+  }
+  function artigo(g){ g = String(g||'').toLowerCase(); return (g==='f'||g==='menina'||g==='feminino') ? 'da' : (g==='m'||g==='menino'||g==='masculino') ? 'do' : '' }
+
+  var timerPreparo = null;
+  function preparando(m){
+    mostra('st-preparando');
+    var c = m && m.crianca, nome = c && c.nome;
+    $('prep-titulo').textContent = nome
+      ? 'O vídeo ' + (artigo(c.genero)==='do' ? 'do ' : artigo(c.genero)==='da' ? 'da ' : 'de ') + String(nome).slice(0,40) + ' está sendo preparado pelos elfos'
+      : 'Seu vídeo está sendo preparado pelos elfos';
+    clearTimeout(timerPreparo); timerPreparo = setTimeout(function(){carregar(false)}, 120000);
+  }
+  function erro(titulo, texto){
+    mostra('st-erro');
+    $('erro-titulo').textContent = titulo || 'Ops, deu uma nevasca por aqui';
+    $('erro-texto').textContent = texto || 'Não conseguimos abrir o seu cantinho agora. Confira sua internet e tente de novo.';
+  }
+
+  function carregar(mostrarCarregando){
+    if(!token){ return erro('Falta a chave mágica do link', 'Abra esta página pelo link que mandamos no seu WhatsApp. Ele já vem com a chave do seu cantinho.'); }
+    if(!tokenOk){ return erro('Esse link parece incompleto', 'Confira se o link do WhatsApp abriu inteirinho. Se precisar, é só pedir um novo pra gente.'); }
+    if(mostrarCarregando!==false) mostra('st-carregando');
+    var url = urlManifesto();
+    fetch(url, {cache:'no-store', credentials:'omit'}).then(function(r){
+      if(r.status===404 || r.status===403) return {__pendente:true};
+      if(!r.ok) throw new Error('HTTP '+r.status);
+      return r.json();
+    }).then(function(m){
+      if(!m || m.__pendente) return preparando(null);
+      if(typeof m!=='object') throw new Error('manifesto inválido');
+      var st = String(m.status||'').toLowerCase();
+      var itens = Array.isArray(m.itens) ? m.itens.filter(function(i){return i && i.arquivo}) : [];
+      if(['recebido','em_producao','pendente','revisao','processando'].indexOf(st)>-1 || !itens.length) return preparando(m);
+      if(BLOQUEAR_SE_REVISAO_PENDENTE && m.revisao_humana===true && !m.revisado_por) return preparando(m);
+      render(m, itens, new URL(url, location.href).href);
+    }).catch(function(e){
+      console.error('[area]', e);
+      erro();
+    });
+  }
+
+  function render(m, itens, base){
+    clearTimeout(timerPreparo);
+    var c = m.crianca || {};
+    var nome = (c.nome||'').toString().slice(0,40);
+    var h1 = $('titulo'); h1.textContent = '';
+    if(nome){
+      var art = artigo(c.genero);
+      h1.appendChild(document.createTextNode('Oi, família ' + (art || 'de') + ' '));
+      h1.appendChild(el('em',{text:nome}));
+    } else { h1.appendChild(document.createTextNode('Oi, família! ')); h1.appendChild(el('em',{text:'✨'})); }
+    prepararShare(nome);
+    $('subtitulo').hidden = false; $('subtitulo').textContent = 'Os presentes do Papai Noel estão aqui. Pode voltar sempre que quiser.';
+
+    var comprados = Array.isArray(m.comprados) ? m.comprados.map(function(s){return String(s).toLowerCase()}) : [];
+
+    // vídeo principal = primeiro vídeo que não seja o do irmão
+    var videos = itens.filter(function(i){return tipoDe(i)==='video'});
+    var principal = videos.filter(function(i){return !/irm/i.test(i.arquivo)})[0] || videos[0];
+    if(principal){
+      var src = resolve(principal.arquivo, base);
+      var v = $('video'); v.innerHTML='';
+      if(principal.poster) v.setAttribute('poster', resolve(principal.poster, base));
+      v.appendChild(el('source',{src:src, type:'video/mp4'}));
+      v.load();
+      $('video-titulo').textContent = '🎅 ' + (principal.titulo || 'O recado do Papai Noel');
+      $('video-baixar').href = src; $('video-baixar').setAttribute('download', nomeArquivo(principal, nome));
+      $('card-video').hidden = false;
+    } else { $('card-video').hidden = true; }
+
+    // lista de presentes
+    var lista = $('lista'); lista.innerHTML='';
+    itens.forEach(function(i){
+      var t = tipoDe(i), src = resolve(i.arquivo, base);
+      if(!src) return;
+      var desc = i.descricao || ({video:'Vídeo pra assistir e guardar', pdf:'PDF pra abrir ou imprimir', audio:'Áudio pra dar o play'})[t] || 'Arquivo';
+      lista.appendChild(el('div',{'class':'item'},[
+        el('span',{'class':'ic','aria-hidden':'true',text:icone(i)}),
+        el('div',{'class':'tx'},[el('b',{text:i.titulo||'Presente do Noel'}), el('span',{text:desc})]),
+        el('a',{'class':'acao', href:src, target: t==='pdf' ? '_blank' : null, rel:'noopener', download: t==='pdf' ? null : nomeArquivo(i, nome), text: t==='pdf' ? 'Abrir' : 'Baixar'})
+      ]));
+      if(i===principal) return;
+      if(t==='audio'){ lista.appendChild(el('audio',{controls:'', preload:'none', src:src})); }
+      if(t==='video'){ lista.appendChild(el('div',{'class':'extra'},[el('video',{controls:'', playsinline:'', preload:'none', poster: i.poster ? resolve(i.poster, base) : null},[el('source',{src:src,type:'video/mp4'})])])); }
+    });
+
+    // ofertas: o que a família já tem vira "É seu", o resto vira oferta
+    var box = $('ofertas'); box.innerHTML=''; var qtd = 0, meus = [];
+    OFERTAS.forEach(function(o){
+      var tem = o.chaves.some(function(k){return comprados.indexOf(k)>-1})
+        || (o.tipoItem && itens.some(function(i){return tipoDe(i)===o.tipoItem}))
+        || (o.arquivoItem && itens.some(function(i){return String(i.arquivo).toLowerCase().indexOf(o.arquivoItem)>-1}));
+      if(tem){ meus.push(o); return; }
+      var acao = (o.bloqueado || !o.link) ? el('span',{'class':'preco',text:o.preco}) : el('a',{'class':'preco', href:o.link, target:'_blank', rel:'noopener', text:o.preco});
+      box.appendChild(el('div',{'class':'item'+(o.bloqueado?' bloq':'')},[
+        el('span',{'class':'ic','aria-hidden':'true',text:o.ic}),
+        el('div',{'class':'tx'},[el('b',{text:o.titulo}), el('span',{text:o.desc})]),
+        acao
+      ]));
+      qtd++;
+    });
+    $('ofertas-card').hidden = qtd===0;
+    // comprados aparecem como "É seu" (o arquivo, quando existe, já está na lista acima)
+    meus.forEach(function(o){
+      if(o.bloqueado) return;
+      lista.appendChild(el('div',{'class':'item'},[
+        el('span',{'class':'ic','aria-hidden':'true',text:o.ic}),
+        el('div',{'class':'tx'},[el('b',{text:o.titulo}), el('span',{text:'Incluído no seu pedido'})]),
+        el('span',{'class':'dono',text:'✓ É seu'})
+      ]));
+    });
+    if(!lista.children.length) lista.appendChild(el('p',{'class':'mini',text:'Seus presentes aparecem aqui assim que ficarem prontos.'}));
+
+    mostra('st-pronto');
+    observarNav();
+  }
+
+  function tipoDe(i){
+    var t = String(i.tipo||'').toLowerCase(), a = String(i.arquivo||'').toLowerCase();
+    if(t) return (t==='mp3'||t==='audio'||t==='ligacao') ? 'audio' : (t==='mp4'||t==='video') ? 'video' : t;
+    if(/\.(mp4|mov|webm)(\?|$)/.test(a)) return 'video';
+    if(/\.(mp3|m4a|ogg|wav)(\?|$)/.test(a)) return 'audio';
+    if(/\.pdf(\?|$)/.test(a)) return 'pdf';
+    return 'arquivo';
+  }
+  function icone(i){
+    var a = (String(i.arquivo)+' '+String(i.titulo||'')).toLowerCase(), t = tipoDe(i);
+    if(/certific/.test(a)) return '📜';
+    if(/caixinha|kit/.test(a)) return '✂️';
+    if(/carta/.test(a)) return '✉️';
+    if(/livro|foto/.test(a)) return '📖';
+    if(/irm/.test(a)) return '🧒';
+    return t==='video' ? '🎬' : t==='audio' ? '📞' : t==='pdf' ? '📄' : '🎁';
+  }
+  function nomeArquivo(i, nome){
+    var ext = (String(i.arquivo).split('?')[0].match(/\.[a-z0-9]{2,4}$/i)||[''])[0];
+    return ((i.titulo||'presente') + (nome ? ' - '+nome : '')).replace(/[\\/:*?"<>|]/g,'').slice(0,80) + ext;
+  }
+
+  // "Mandar pros avós": Web Share no celular; sem Web Share, o próprio link já é o wa.me (a família escolhe o contato).
+  // O link leva só o token (nunca o nome da criança na URL).
+  var share = {title:'Recado do Papai Noel', text:'', url:''};
+  function prepararShare(nome){
+    share.url = location.origin + location.pathname + '?t=' + encodeURIComponent(token);
+    share.text = 'Olha que lindo: o Papai Noel mandou um recado ' + (nome ? 'pra ' + nome : 'pra nossa criança') + '! 🎅💛 Assiste aqui:';
+    $('compartilhar').href = 'https://wa.me/?text=' + encodeURIComponent(share.text + ' ' + share.url);
+  }
+  prepararShare('');
+  $('compartilhar').addEventListener('click', function(ev){
+    if(!navigator.share) return; // segue o href do wa.me
+    ev.preventDefault();
+    var a = this;
+    navigator.share({title:share.title, text:share.text, url:share.url}).catch(function(e){
+      if(e && e.name!=='AbortError') window.open(a.href, '_blank', 'noopener');
+    });
+  });
+
+  // nav inferior: destaca a seção visível
+  var obs = null;
+  function observarNav(){
+    if(obs || !('IntersectionObserver' in window)) return;
+    var links = document.querySelectorAll('#nav a');
+    obs = new IntersectionObserver(function(ents){
+      ents.forEach(function(e){ if(e.isIntersecting){ links.forEach(function(a){ a.classList.toggle('on', a.getAttribute('href')==='#'+e.target.id) }) } });
+    }, {rootMargin:'-45% 0px -50% 0px'});
+    ['inicio','presentes','novidades'].forEach(function(id){ obs.observe($(id)) });
+    var marca = function(h){ links.forEach(function(a){ a.classList.toggle('on', a.getAttribute('href')===h) }) };
+    links.forEach(function(a){ a.addEventListener('click', function(){ setTimeout(function(){ marca(a.getAttribute('href')) }, 650) }) });
+    window.addEventListener('scroll', function(){ if(window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4) marca('#novidades') }, {passive:true});
+  }
+
+  carregar(true);
+})();
+</script>
 </body></html>

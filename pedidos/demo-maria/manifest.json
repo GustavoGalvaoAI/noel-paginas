@@ -1,0 +1,33 @@
+{
+  "token": "demo-maria",
+  "status": "entregue",
+  "crianca": {
+    "nome": "Maria",
+    "genero": "f"
+  },
+  "itens": [
+    {
+      "tipo": "video",
+      "titulo": "O recado do Papai Noel",
+      "arquivo": "../../demo.mp4",
+      "poster": "../../poster.jpg"
+    },
+    {
+      "tipo": "pdf",
+      "titulo": "Carta do Papai Noel",
+      "arquivo": "carta.pdf"
+    },
+    {
+      "tipo": "pdf",
+      "titulo": "Certificado de Criança Bem-Comportada",
+      "arquivo": "certificado.pdf"
+    }
+  ],
+  "comprados": [
+    "entrada",
+    "bump_foto"
+  ],
+  "revisao_humana": false,
+  "criado_em": "2026-12-10T09:00:00-03:00",
+  "_demo": "Manifesto de demonstração. Vídeo e pôster apontam para ../../demo.mp4 e ../../poster.jpg para não duplicar arquivos grandes."
+}

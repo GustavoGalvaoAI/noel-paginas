@@ -1,0 +1,14 @@
+{
+  "token": "demo-pendente",
+  "status": "em_producao",
+  "crianca": {
+    "nome": "Pedro",
+    "genero": "m"
+  },
+  "itens": [],
+  "comprados": [
+    "entrada"
+  ],
+  "criado_em": "2026-12-10T10:30:00-03:00",
+  "_demo": "Pedido ainda em produção: a área mostra o estado 'preparando'."
+}

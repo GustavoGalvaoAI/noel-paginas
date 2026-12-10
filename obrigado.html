@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
 <title>Encantolândia · Conte pro Papai Noel sobre seu filho</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
@@ -12,72 +13,357 @@
 *{box-sizing:border-box}body{margin:0;font-family:Nunito,system-ui,sans-serif;color:var(--tinta);background:var(--creme);line-height:1.5}
 .wrap{max-width:560px;margin:0 auto;padding:0 20px}
 .topo{background:radial-gradient(ellipse at top,#2a0f12 0%,#140708 70%);color:#fff;text-align:center;padding:28px 0}
-.topo h1{font-size:28px;margin:6px 0}.topo h1 em{font-family:'Great Vibes',cursive;font-style:normal;color:var(--ouro);font-size:1.3em;font-weight:400}
+.topo h1{font-size:28px;margin:6px 0}.topo h1 em{white-space:nowrap;font-family:'Great Vibes',cursive;font-style:normal;color:var(--ouro);font-size:1.3em;font-weight:400}
 .ok{display:inline-block;background:var(--verde);color:#fff;border-radius:20px;padding:4px 14px;font-weight:800;font-size:14px}
 form{padding:24px 0 40px}
-fieldset{border:2px solid #eadfc8;background:#fff;border-radius:16px;padding:16px 16px 6px;margin:0 0 18px}
+fieldset{border:2px solid #eadfc8;background:#fff;border-radius:16px;padding:16px 16px 6px;margin:0 0 18px;min-width:0}
 legend{font-weight:800;color:var(--verm);padding:0 6px}
 label{display:block;font-weight:700;margin:0 0 4px}
 .dica{display:block;font-weight:400;font-size:13px;color:#7a6a58;margin-bottom:6px}
-input,select,textarea{width:100%;font:inherit;padding:12px;border:1.5px solid #d9ccb1;border-radius:10px;margin:0 0 14px;background:#fffdf8}
+input,select,textarea{width:100%;font:inherit;padding:12px;border:1.5px solid #d9ccb1;border-radius:10px;margin:0 0 14px;background:#fffdf8;color:var(--tinta)}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--ouro);box-shadow:0 0 0 3px rgba(212,164,55,.25)}
 textarea{min-height:76px;resize:vertical}
 .conta{font-size:12px;color:#7a6a58;text-align:right;margin:-10px 0 12px}
-.btn{display:block;width:100%;padding:18px;border:0;border-radius:14px;background:linear-gradient(180deg,#2ea35f,#1d7a44);color:#fff;font:800 18px Nunito,sans-serif;box-shadow:0 6px 0 #135631;cursor:pointer}
-.extra{display:none}.mais{background:none;border:2px dashed var(--ouro);color:var(--tinta);font:700 15px Nunito,sans-serif;border-radius:12px;padding:12px;width:100%;margin:0 0 18px;cursor:pointer}
+.conta.limite{color:var(--verm);font-weight:800}
+.btn{display:block;width:100%;padding:18px;border:0;border-radius:14px;background:linear-gradient(180deg,#2ea35f,#1d7a44);color:#fff;font:800 18px Nunito,sans-serif;box-shadow:0 6px 0 #135631;cursor:pointer;text-align:center;text-decoration:none}
+.btn[disabled]{opacity:.6;cursor:wait}
+.btn.zap{background:linear-gradient(180deg,#2fd06a,#1ea952);box-shadow:0 6px 0 #137a3a}
+.btn.alt{background:#f2e8d4;color:var(--tinta);box-shadow:none;font-size:16px;padding:14px;margin-top:12px}
+.mais{background:none;border:2px dashed var(--ouro);color:var(--tinta);font:700 15px Nunito,sans-serif;border-radius:12px;padding:12px;width:100%;margin:0 0 18px;cursor:pointer}
 .priv{font-size:12px;color:#7a6a58;text-align:center;margin-top:12px}
+/* validação */
+.erro-msg{display:none;color:var(--verm);font-size:13px;font-weight:700;margin:-10px 0 12px}
+.invalido input,.invalido select,.invalido textarea{border-color:var(--verm);background:#fff6f5}
+.invalido .erro-msg{display:block}
+.campo{min-width:0}
+.check{display:flex;gap:10px;align-items:flex-start;font-weight:400;font-size:14px;margin:4px 0 12px}
+.check input{width:22px;height:22px;flex:none;margin:2px 0 0;accent-color:var(--verde)}
+.aviso-topo{display:none;background:#fff6f5;border:1.5px solid var(--verm);color:var(--verm);border-radius:12px;padding:10px 12px;font-weight:700;font-size:14px;margin:0 0 16px}
+.aviso-topo.on{display:block}
+/* resumo / sucesso */
+.painel{background:#fff;border:2px solid #eadfc8;border-radius:16px;padding:18px;margin:24px 0 40px}
+.painel h2{margin:0 0 6px;font-size:22px}.painel h2 em{font-family:'Great Vibes',cursive;font-style:normal;color:var(--verm);font-size:1.3em;font-weight:400}
+.painel p{margin:0 0 12px}
+dl.resumo{margin:0 0 16px;display:grid;grid-template-columns:auto 1fr;gap:6px 12px;font-size:15px}
+dl.resumo dt{font-weight:800;color:#7a6a58}dl.resumo dd{margin:0;word-break:break-word}
+.revisao{background:#fff6dd;border:1px dashed var(--ouro);border-radius:10px;padding:8px 10px;font-size:12px;margin:0 0 12px}
+.link{background:none;border:0;color:var(--verm);font:700 15px Nunito,sans-serif;text-decoration:underline;cursor:pointer;display:block;margin:14px auto 0}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px;border:0;padding:0}
+.chips label{display:inline-block;margin:0;font-weight:700;font-size:14px}
+.chips input{position:absolute;opacity:0;width:1px;height:1px;margin:0;pointer-events:none}
+.chips span{display:inline-block;border:1.5px solid #d9ccb1;background:#fffdf8;border-radius:999px;padding:8px 12px;cursor:pointer;line-height:1.2}
+.chips input:checked+span{border-color:var(--verm);background:#fdeeee;color:var(--verm2,#8E141C);font-weight:800}
+.chips input:focus-visible+span{box-shadow:0 0 0 3px rgba(212,164,55,.35)}
+.priv a{color:var(--verm);font-weight:700}
+[hidden]{display:none!important}
 </style>
 </head>
 <body>
 <header class="topo"><div class="wrap">
   <span class="ok">✔ Pagamento recebido</span>
   <h1>Agora conte pro <em>Papai Noel</em></h1>
-  <p>Leva 2 minutinhos. O recado chega no seu WhatsApp e no e-mail em até 12 horas.</p>
+  <p>Leva 2 minutinhos. O recado fica pronto no mesmo dia, em até 12 horas, e chega no seu WhatsApp.</p>
 </div></header>
 
 <main class="wrap">
-<!-- FORM_ENDPOINT: trocar pelo endereço do formulário escolhido (Tally, Google Forms ou webhook do n8n). Até lá a página não envia nada. -->
-<form action="FORM_ENDPOINT" method="POST">
+<!--
+  INTAKE v2 (10/12/2026). Envio plugável:
+   (a) Supabase: preencher SUPABASE_URL + SUPABASE_KEY no CONFIG (tabela pedidos_form, ver entrega/supabase/schema.sql).
+   (b) Sem endpoint configurado (ou se o envio falhar): mostra o resumo + botão "Enviar pelo WhatsApp" pro número SUPORTE_WHATSAPP.
+  Dados pessoais nunca vão na URL (a única exceção é a mensagem do wa.me, que a própria família envia).
+  Versão anterior: obrigado.html.bak
+-->
+<form id="form" novalidate>
+  <div class="aviso-topo" id="aviso" role="alert">Faltou ajustar alguns campos. Confira os pontos em vermelho 👇</div>
   <input type="hidden" name="pacote" id="pacote" value="">
+  <input type="hidden" name="ticto_ref" id="ticto_ref" value="">
+  <input type="hidden" name="ticto_ref_param" id="ticto_ref_param" value="">
 
   <fieldset>
     <legend>🎄 Sobre a criança</legend>
-    <label for="nome1">Nome da criança <span class="dica">Do jeito que vocês chamam em casa (pode ser apelido).</span></label>
-    <input id="nome1" name="crianca1_nome" required maxlength="30" placeholder="Ex.: Miguel">
-    <label for="pron1">Como se fala o nome? <span class="dica">Só se for diferente do jeito escrito. Ex.: "Ráyan", "Isadóra".</span></label>
-    <input id="pron1" name="crianca1_pronuncia" maxlength="40" placeholder="Opcional">
-    <label for="gen1">É menino ou menina? <span class="dica">Pro Papai Noel falar "ele" ou "ela" certinho.</span></label>
-    <select id="gen1" name="crianca1_genero" required><option value="">Escolha</option><option value="m">Menino</option><option value="f">Menina</option></select>
-    <label for="idade1">Idade</label>
-    <input id="idade1" name="crianca1_idade" type="number" min="1" max="14" required placeholder="Ex.: 6">
-    <label for="pedido1">O que pediu de Natal? <span class="dica">Curto e do jeito da criança. Ex.: "uma bicicleta azul".</span></label>
-    <input id="pedido1" name="crianca1_pedido" required maxlength="80">
-    <label for="seg1">O segredinho 🤫 <span class="dica">Algo que só vocês sabem, escrito como se o Noel fosse contar. Ex.: "aprendeu a andar de bicicleta sem rodinha", "perdeu o primeiro dentinho", "cuida muito bem do Pipoca, seu cachorrinho".</span></label>
-    <textarea id="seg1" name="crianca1_segredinho" required maxlength="120" data-conta="c1"></textarea>
-    <div class="conta" id="c1">0/120</div>
+    <div class="campo">
+      <label for="nome1">Nome da criança <span class="dica">Do jeito que vocês chamam em casa (pode ser apelido).</span></label>
+      <input id="nome1" name="crianca_nome" required maxlength="30" placeholder="Ex.: Miguel" autocomplete="off">
+      <div class="erro-msg">Conta pra gente o nome da criança.</div>
+    </div>
+    <div class="campo">
+      <label for="pron1">Como se fala o nome? <span class="dica">Só se for diferente do jeito escrito. Ex.: "Ráyan", "Isadóra".</span></label>
+      <input id="pron1" name="crianca_pronuncia" maxlength="40" placeholder="Opcional" autocomplete="off">
+    </div>
+    <div class="campo">
+      <label for="gen1">É menino ou menina? <span class="dica">Pro Papai Noel falar "ele" ou "ela" certinho.</span></label>
+      <select id="gen1" name="crianca_genero" required><option value="">Escolha</option><option value="m">Menino</option><option value="f">Menina</option></select>
+      <div class="erro-msg">Escolha menino ou menina.</div>
+    </div>
+    <div class="campo">
+      <label for="idade1">Idade</label>
+      <input id="idade1" name="crianca_idade" type="number" inputmode="numeric" min="1" max="12" step="1" required placeholder="Ex.: 6">
+      <div class="erro-msg">A idade precisa ser de 1 a 12 anos.</div>
+    </div>
+    <div class="campo">
+      <label for="pedido1">O que pediu de Natal? <span class="dica">Curto e do jeito da criança. Ex.: "uma bicicleta azul".</span></label>
+      <input id="pedido1" name="crianca_pedido" required maxlength="80" autocomplete="off">
+      <div class="erro-msg">Conta o que a criança pediu (até 80 letras).</div>
+    </div>
+    <div class="campo">
+      <label for="seg1">O segredinho 🤫 <span class="dica">Algo que só vocês sabem, escrito como se o Noel fosse contar. Ex.: "aprendeu a andar de bicicleta sem rodinha", "perdeu o primeiro dentinho", "cuida muito bem do Pipoca, seu cachorrinho".</span></label>
+      <textarea id="seg1" name="crianca_segredinho" required maxlength="120" data-conta="c1"></textarea>
+      <div class="conta" id="c1">0/120</div>
+      <div class="erro-msg">Escreva o segredinho (até 120 letras).</div>
+    </div>
+    <div class="campo">
+      <span class="lbl" id="pede-lbl" style="display:block;font-weight:700;margin:0 0 4px">Quer que o Papai Noel peça alguma coisa pra <span class="nm-cri">criança</span>? <span class="dica">Opcional. O Noel pede com jeitinho, sem bronca, e diz que confia muito.</span></span>
+      <div class="chips" role="radiogroup" aria-labelledby="pede-lbl" id="pede1">
+        <label><input type="radio" name="crianca_noel_pede" value="largar-a-chupeta"><span>🍼 Largar a chupeta</span></label>
+        <label><input type="radio" name="crianca_noel_pede" value="parar-de-fazer-birra"><span>😤 Parar de fazer birra</span></label>
+        <label><input type="radio" name="crianca_noel_pede" value="comer-direitinho"><span>🥦 Comer direitinho</span></label>
+        <label><input type="radio" name="crianca_noel_pede" value="dormir-na-hora"><span>😴 Dormir na hora</span></label>
+        <label><input type="radio" name="crianca_noel_pede" value="obedecer-mamae-papai"><span>🤝 Obedecer a mamãe e o papai</span></label>
+        <label><input type="radio" name="crianca_noel_pede" value="largar-celular-tablet"><span>📱 Largar um pouco o celular/tablet</span></label>
+        <label><input type="radio" name="crianca_noel_pede" value="escovar-os-dentes"><span>🪥 Escovar os dentes</span></label>
+        <label><input type="radio" name="crianca_noel_pede" value="nenhum" checked><span>✨ Não precisa, só carinho</span></label>
+      </div>
+    </div>
+    <div class="campo">
+      <label for="carta1">Se quiser, cola aqui o que <span class="nm-cri">a criança</span> escreveu na cartinha pro Noel <span class="dica">Opcional. O Papai Noel pode comentar um detalhe da cartinha no vídeo.</span></label>
+      <textarea id="carta1" name="crianca_cartinha" maxlength="300" data-conta="c2" placeholder="Ex.: Querido Papai Noel, esse ano eu fui boazinha e ajudei a cuidar do meu irmão..."></textarea>
+      <div class="conta" id="c2">0/300</div>
+      <div class="erro-msg">A cartinha pode ter até 300 letras.</div>
+    </div>
   </fieldset>
 
-  <!-- Pacote Família: até 3 crianças. Copiar o bloco acima trocando 1 por 2 e 3 ao ativar. -->
+  <!-- Pacote Família: até 3 crianças. Hoje desligado (oferta atual é 1 criança + upsell "vídeo pro irmãozinho"). -->
   <button type="button" class="mais" id="btnmais" hidden>+ Adicionar outra criança (pacote Família)</button>
 
   <fieldset>
     <legend>📬 Pra onde mandar</legend>
-    <label for="resp">Seu nome</label>
-    <input id="resp" name="responsavel_nome" required maxlength="40">
-    <label for="whats">WhatsApp com DDD</label>
-    <input id="whats" name="whatsapp" type="tel" required placeholder="(44) 99999-9999">
-    <label for="email">E-mail <span class="dica">Use o mesmo da compra.</span></label>
-    <input id="email" name="email" type="email" required>
+    <div class="campo">
+      <label for="resp">Seu nome</label>
+      <input id="resp" name="responsavel_nome" required maxlength="40" autocomplete="name">
+      <div class="erro-msg">Escreva o seu nome.</div>
+    </div>
+    <div class="campo">
+      <label for="whats">WhatsApp com DDD</label>
+      <input id="whats" name="whatsapp" type="tel" inputmode="tel" required maxlength="20" placeholder="(44) 99999-9999" autocomplete="tel">
+      <div class="erro-msg">Confira o WhatsApp: DDD + número, ex.: (44) 99999-9999.</div>
+    </div>
+    <div class="campo">
+      <label for="email">E-mail <span class="dica">Use o mesmo da compra.</span></label>
+      <input id="email" name="email" type="email" required maxlength="80" autocomplete="email">
+      <div class="erro-msg">Confira o e-mail (ex.: nome@gmail.com).</div>
+    </div>
+    <div class="campo">
+      <label class="check"><input type="checkbox" id="consent" name="consentimento" required> <span>Sou mãe, pai ou responsável pela criança e autorizo o uso destas informações só pra criar o recado do Papai Noel.</span></label>
+      <div class="erro-msg">Precisamos da sua autorização pra fazer o recado.</div>
+    </div>
   </fieldset>
 
-  <button class="btn" type="submit">ENVIAR PRO PAPAI NOEL 🎅</button>
-  <p class="priv">Usamos essas informações só pra fazer o seu recado. Feito com tecnologia, com a voz do Papai Noel e o que você conta.</p>
+  <button class="btn" type="submit" id="enviar">ENVIAR PRO PAPAI NOEL 🎅</button>
+  <p class="priv">🔒 As informações ficam só com a gente e servem só pra fazer o recado. Apagamos os dados do formulário depois da entrega. Feito com tecnologia, com a voz do Papai Noel e o que você conta.<br><a href="privacidade.html" target="_blank" rel="noopener">Política de privacidade</a></p>
 </form>
+
+<!-- Resumo + envio pelo WhatsApp (sem endpoint, ou se o envio falhar) -->
+<section class="painel" id="resumo" hidden aria-live="polite">
+  <h2>Quase lá! Falta só <em>um toque</em></h2>
+  <p id="resumo-intro">Confira se está tudo certinho e toque no botão pra mandar pro nosso WhatsApp. É por lá que o recado vai chegar.</p>
+  <div class="revisao" id="aviso-revisao" hidden>(revisão) Número de suporte ainda não configurado: o WhatsApp vai abrir pedindo pra escolher um contato.</div>
+  <dl class="resumo" id="resumo-lista"></dl>
+  <a class="btn zap" id="btn-zap" href="#" target="_blank" rel="noopener">Enviar pelo WhatsApp 💬</a>
+  <button class="btn alt" type="button" id="btn-copiar">Copiar as informações</button>
+  <button class="link" type="button" id="btn-editar">Corrigir alguma coisa</button>
+</section>
+
+<!-- Sucesso (envio direto deu certo) -->
+<section class="painel" id="sucesso" hidden aria-live="polite">
+  <h2>Prontinho! O <em>Papai Noel</em> recebeu 🎅</h2>
+  <p>Os elfos já começaram a preparar o recado. Ele fica pronto no mesmo dia, <b>em até 12 horas</b>, e o link do seu Cantinho da Família chega no WhatsApp que você informou.</p>
+  <p>Se precisar corrigir alguma coisa, é só responder a mensagem que vamos te mandar.</p>
+</section>
+<!-- links legais --><p style="font-size:12px;color:#7a6a58;text-align:center;margin:18px 0 0"><a href="privacidade.html" style="color:inherit">Privacidade</a> · <a href="termos.html" style="color:inherit">Termos de uso</a></p>
 </main>
+
 <script>
-// pacote vem na URL de retorno do Stripe: obrigado.html?pacote=recado|magico|familia
-var p=new URLSearchParams(location.search).get('pacote')||'';document.getElementById('pacote').value=p;
-if(p==='familia')document.getElementById('btnmais').hidden=false;
-document.querySelectorAll('[data-conta]').forEach(function(t){t.addEventListener('input',function(){document.getElementById(t.dataset.conta).textContent=t.value.length+'/120'})});
+/* ================== CONFIG ================== */
+// (a) Supabase. Vazios = usa o modo WhatsApp. Ex.: SUPABASE_URL = 'https://abcd1234.supabase.co'
+var SUPABASE_URL = '';
+var SUPABASE_KEY = '';   // chave pública (publishable "sb_publishable_..." ou anon legada). NUNCA a service_role/secret.
+var SUPABASE_TABELA = 'pedidos_form';
+// (b) WhatsApp de suporte: só dígitos com 55 + DDD. PLACEHOLDER até o Gustavo definir o número da Encantolândia.
+var SUPORTE_WHATSAPP = 'SUPORTE_WHATSAPP';
+// Parâmetros que a Ticto (ou outro checkout) pode mandar no redirecionamento pra página de obrigado.
+// A Ticto não documenta publicamente esses nomes: lemos o primeiro que existir. Ver RUNBOOK.
+var PARAMS_REF = ['transaction','transaction_id','transaction_code','order','order_id','order_code','order_hash','pedido','codigo','code','hash','tid','sale_id','venda'];
+/* ============================================ */
+
+(function(){
+  var $ = function(id){return document.getElementById(id)};
+  var q = new URLSearchParams(location.search);
+
+  // pacote (legado) + referência do pedido
+  var pacote = (q.get('pacote')||'').replace(/[^a-z0-9_-]/gi,'').slice(0,20);
+  $('pacote').value = pacote;
+  if(pacote==='familia') $('btnmais').hidden = false;
+  for(var i=0;i<PARAMS_REF.length;i++){
+    var v = q.get(PARAMS_REF[i]);
+    if(v){ $('ticto_ref').value = v.replace(/[^\w.:-]/g,'').slice(0,80); $('ticto_ref_param').value = PARAMS_REF[i]; break; }
+  }
+  // Tira a query da barra de endereço (se o checkout mandar e-mail/nome na URL, não fica no histórico nem é compartilhado sem querer)
+  if(location.search && history.replaceState){ try{ history.replaceState(null, '', location.pathname + location.hash) }catch(e){} }
+
+  // contador do segredinho
+  document.querySelectorAll('[data-conta]').forEach(function(t){
+    t.addEventListener('input',function(){ var c=$(t.dataset.conta), mx=t.maxLength>0?t.maxLength:120; c.textContent=t.value.length+'/'+mx; c.classList.toggle('limite', t.value.length>=mx) });
+  });
+
+  // "o Noel pede": vem marcado do quiz (localStorage pedido_noel.noel_pede), se existir
+  var PEDE_TXT = {'largar-a-chupeta':'Largar a chupeta','parar-de-fazer-birra':'Parar de fazer birra','comer-direitinho':'Comer direitinho','dormir-na-hora':'Dormir na hora','obedecer-mamae-papai':'Obedecer a mamãe e o papai','largar-celular-tablet':'Largar um pouco o celular/tablet','escovar-os-dentes':'Escovar os dentes','nenhum':''};
+  try{
+    var pq = JSON.parse(localStorage.getItem('pedido_noel')||'{}') || {};
+    if(pq.noel_pede && PEDE_TXT.hasOwnProperty(pq.noel_pede)){
+      var r = document.querySelector('input[name="crianca_noel_pede"][value="'+pq.noel_pede+'"]'); if(r) r.checked = true;
+    }
+  }catch(e){}
+  function pedeVal(){ var r = document.querySelector('input[name="crianca_noel_pede"]:checked'); return (r && PEDE_TXT.hasOwnProperty(r.value)) ? r.value : 'nenhum' }
+  // {nome} nos rótulos dos campos novos
+  function nomeRotulo(){
+    var n = limpo($('nome1').value).slice(0,30);
+    var els = document.querySelectorAll('.nm-cri');
+    els[0].textContent = n || 'a criança'; els[1].textContent = n || 'a criança';
+  }
+  $('nome1').addEventListener('input', nomeRotulo);
+
+  // máscara leve do WhatsApp
+  $('whats').addEventListener('input', function(){
+    var d = this.value.replace(/\D/g,'');
+    if(d.length>11 && d.indexOf('55')===0) return; // deixa digitar com +55
+    d = d.slice(0,11);
+    var f = d;
+    if(d.length>2) f = '('+d.slice(0,2)+') '+d.slice(2);
+    if(d.length>7) f = '('+d.slice(0,2)+') '+d.slice(2, d.length-4)+'-'+d.slice(-4);
+    this.value = f;
+  });
+
+  function limpo(s){ return String(s||'').replace(/\s+/g,' ').trim() }
+  function digitos(s){ var d = String(s||'').replace(/\D/g,''); if(d.length>=12 && d.indexOf('55')===0) d = d.slice(2); return d }
+
+  var regras = {
+    nome1:  function(v){ v=limpo(v); return v.length>=1 && v.length<=30 },
+    gen1:   function(v){ return v==='m' || v==='f' },
+    idade1: function(v){ return /^\d{1,2}$/.test(String(v).trim()) && +v>=1 && +v<=12 },
+    pedido1:function(v){ v=limpo(v); return v.length>=2 && v.length<=80 },
+    seg1:   function(v){ v=limpo(v); return v.length>=3 && v.length<=120 },
+    resp:   function(v){ v=limpo(v); return v.length>=2 && v.length<=40 },
+    whats:  function(v){ var d=digitos(v); return /^[1-9]{2}9?\d{8}$/.test(d) },
+    email:  function(v){ return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(limpo(v)) && limpo(v).length<=80 },
+    carta1: function(v){ return String(v).length<=300 },
+    consent:function(v, el){ return el.checked }
+  };
+  function valida(id){
+    var el = $(id), ok = regras[id](el.value, el);
+    el.closest('.campo').classList.toggle('invalido', !ok);
+    el.setAttribute('aria-invalid', ok ? 'false' : 'true');
+    return ok;
+  }
+  Object.keys(regras).forEach(function(id){
+    var el = $(id);
+    el.addEventListener('blur', function(){ if(el.value || el.type==='checkbox') valida(id) });
+    el.addEventListener(el.tagName==='SELECT'||el.type==='checkbox' ? 'change' : 'input', function(){ if(el.closest('.campo').classList.contains('invalido')) valida(id) });
+  });
+
+  function dados(){
+    return {
+      pacote: $('pacote').value || null,
+      ticto_ref: $('ticto_ref').value || null,
+      ticto_ref_param: $('ticto_ref_param').value || null,
+      crianca_nome: limpo($('nome1').value),
+      crianca_pronuncia: limpo($('pron1').value) || null,
+      crianca_genero: $('gen1').value,
+      crianca_idade: parseInt($('idade1').value,10),
+      crianca_pedido: limpo($('pedido1').value),
+      crianca_segredinho: limpo($('seg1').value),
+      crianca_noel_pede: pedeVal(),
+      crianca_cartinha: limpo($('carta1').value) || null,
+      responsavel_nome: limpo($('resp').value),
+      whatsapp: digitos($('whats').value),
+      email: limpo($('email').value).toLowerCase(),
+      consentimento: $('consent').checked
+    };
+  }
+  function textoWhats(d){
+    var l = [
+      'Oi! Acabei de comprar o recado do Papai Noel 🎅 Seguem as informações:',
+      '',
+      '🎄 Criança: ' + d.crianca_nome + (d.crianca_pronuncia ? ' (fala-se "' + d.crianca_pronuncia + '")' : ''),
+      '🧒 ' + (d.crianca_genero==='f' ? 'Menina' : 'Menino') + ', ' + d.crianca_idade + ' ano' + (d.crianca_idade>1?'s':''),
+      '🎁 Pediu de Natal: ' + d.crianca_pedido,
+      '🤫 Segredinho: ' + d.crianca_segredinho
+    ];
+    if(d.crianca_noel_pede && d.crianca_noel_pede!=='nenhum') l.push('🙏 O Noel pede: ' + PEDE_TXT[d.crianca_noel_pede]);
+    if(d.crianca_cartinha) l.push('💌 Cartinha: ' + d.crianca_cartinha);
+    l = l.concat([
+      '',
+      '📬 Responsável: ' + d.responsavel_nome,
+      '📱 WhatsApp: ' + d.whatsapp,
+      '✉️ E-mail: ' + d.email
+    ]);
+    if(d.ticto_ref) l.push('🧾 Pedido: ' + d.ticto_ref);
+    l.push('', '✅ Autorizo o uso destas informações só para criar o recado.');
+    return l.join('\n');
+  }
+  function mostraResumo(d, falhou){
+    var lista = $('resumo-lista'); lista.innerHTML = '';
+    [['Criança', d.crianca_nome + (d.crianca_pronuncia ? ' ("'+d.crianca_pronuncia+'")' : '')],
+     ['Idade', d.crianca_idade + ' ano' + (d.crianca_idade>1?'s':'') + ' · ' + (d.crianca_genero==='f'?'menina':'menino')],
+     ['Pediu', d.crianca_pedido], ['Segredinho', d.crianca_segredinho]].concat(
+      (d.crianca_noel_pede && d.crianca_noel_pede!=='nenhum') ? [['O Noel pede', PEDE_TXT[d.crianca_noel_pede]]] : [],
+      d.crianca_cartinha ? [['Cartinha', d.crianca_cartinha]] : [],
+     [['Você', d.responsavel_nome], ['WhatsApp', d.whatsapp], ['E-mail', d.email]]).forEach(function(p){
+      var dt = document.createElement('dt'); dt.textContent = p[0];
+      var dd = document.createElement('dd'); dd.textContent = p[1];
+      lista.appendChild(dt); lista.appendChild(dd);
+    });
+    if(falhou) $('resumo-intro').textContent = 'Nossa caixinha de cartas emperrou agora 😅 Mas não tem problema: toque no botão pra mandar tudo pelo WhatsApp que a gente já começa.';
+    var temNum = /^\d{10,15}$/.test(SUPORTE_WHATSAPP);
+    $('aviso-revisao').hidden = temNum;
+    $('btn-zap').href = 'https://wa.me/' + (temNum ? SUPORTE_WHATSAPP : '') + '?text=' + encodeURIComponent(textoWhats(d));
+    $('form').hidden = true; $('resumo').hidden = false; window.scrollTo(0,0);
+  }
+
+  $('btn-editar').addEventListener('click', function(){ $('resumo').hidden = true; $('form').hidden = false; window.scrollTo(0,0) });
+  $('btn-copiar').addEventListener('click', function(){
+    var t = textoWhats(dados()), b = this;
+    var ok = function(){ b.textContent = 'Copiado! ✔'; setTimeout(function(){ b.textContent = 'Copiar as informações' }, 2500) };
+    if(navigator.clipboard && window.isSecureContext){ navigator.clipboard.writeText(t).then(ok, function(){}) }
+    else { var ta=document.createElement('textarea'); ta.value=t; document.body.appendChild(ta); ta.select(); try{document.execCommand('copy'); ok()}catch(e){} ta.remove() }
+  });
+
+  function enviaSupabase(d){
+    var h = {'Content-Type':'application/json','apikey':SUPABASE_KEY,'Prefer':'return=minimal'};
+    if(!/^sb_/.test(SUPABASE_KEY)) h['Authorization'] = 'Bearer ' + SUPABASE_KEY; // chave anon legada (JWT)
+    var ctrl = ('AbortController' in window) ? new AbortController() : null;
+    var t = ctrl ? setTimeout(function(){ ctrl.abort() }, 15000) : null;
+    return fetch(SUPABASE_URL.replace(/\/$/,'') + '/rest/v1/' + SUPABASE_TABELA, {
+      method:'POST', headers:h, body:JSON.stringify(d), credentials:'omit', signal: ctrl ? ctrl.signal : undefined
+    }).then(function(r){ if(t) clearTimeout(t); if(!r.ok) throw new Error('HTTP '+r.status); });
+  }
+
+  $('form').addEventListener('submit', function(ev){
+    ev.preventDefault();
+    var primeiro = null, tudoOk = true;
+    Object.keys(regras).forEach(function(id){ if(!valida(id)){ tudoOk=false; if(!primeiro) primeiro=$(id) } });
+    $('aviso').classList.toggle('on', !tudoOk);
+    if(!tudoOk){ primeiro.focus(); primeiro.scrollIntoView({block:'center'}); return; }
+    var d = dados();
+    if(!SUPABASE_URL || !SUPABASE_KEY){ return mostraResumo(d, false); }
+    var b = $('enviar'); b.disabled = true; b.textContent = 'Enviando pro Polo Norte…';
+    enviaSupabase(d).then(function(){
+      $('form').hidden = true; $('sucesso').hidden = false; window.scrollTo(0,0);
+    }).catch(function(e){
+      console.error('[obrigado]', e);
+      mostraResumo(d, true);
+    }).then(function(){ b.disabled = false; b.textContent = 'ENVIAR PRO PAPAI NOEL 🎅'; });
+  });
+})();
 </script>
 </body>
 </html>

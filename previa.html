@@ -1,30 +1,228 @@
-<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex">
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="robots" content="noindex">
 <title>Encantolândia · A prévia está pronta</title>
-<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Nunito:wght@400;700;800;900&display=swap" rel="stylesheet">
 <style>
 :root{--verm:#B3202A;--verm2:#8E141C;--ouro:#D4A437;--verde:#1F5A3A;--creme:#FBF6EA;--tinta:#2B1D14}
 *{box-sizing:border-box}body{margin:0;font-family:Nunito,system-ui,sans-serif;background:var(--creme);color:var(--tinta)}
-.wrap{max-width:520px;margin:0 auto;padding:20px 18px 40px;text-align:center}
-h1{font-size:25px;margin:6px 0}h1 em{font-family:'Great Vibes';font-style:normal;color:var(--verm);font-size:1.4em;font-weight:400}
-.v{position:relative;aspect-ratio:9/16;max-height:58vh;margin:14px auto;border-radius:18px;overflow:hidden;border:3px solid var(--ouro);background:#000}
-.v video{width:100%;height:100%;object-fit:cover}.selo{position:absolute;top:10px;left:10px;background:var(--verm);color:#fff;font-size:12px;font-weight:800;padding:4px 10px;border-radius:14px}
+.wrap{max-width:520px;margin:0 auto;padding:14px 18px 40px;text-align:center}
+h1{font-size:23px;margin:4px 0 2px;line-height:1.15}h1 em{font-family:'Great Vibes',cursive;font-style:normal;color:var(--verm);font-size:1.45em;font-weight:400}
+.sub{margin:0 0 8px;font-size:15px}
+/* Caixa do vídeo: sempre 9:16 exato, então as posições do overlay (em %) batem com o quadro do vídeo */
+.v{position:relative;width:min(100%,calc(72svh*9/16));aspect-ratio:9/16;margin:6px auto 14px;border-radius:18px;overflow:hidden;border:3px solid var(--ouro);background:#1a0f0a;container-type:inline-size;-webkit-tap-highlight-color:transparent}
+@supports not (height:1svh){.v{width:min(100%,calc(72vh*9/16))}}
+.palco{position:absolute;inset:0;transform-origin:50% 52%;will-change:transform}
+.palco video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.selo{position:absolute;top:10px;left:10px;z-index:6;background:var(--verm);color:#fff;font-size:12px;font-weight:800;padding:4px 10px;border-radius:14px}
+/* Nome escrito no livro (posição calibrada no quadro final de previa/intro.mp4: página direita) */
+.nome{position:absolute;left:48%;top:50.2%;transform:translate(-50%,-50%) rotate(-1deg);white-space:nowrap;font-family:'Great Vibes',cursive;color:#C9952B;
+ background:linear-gradient(180deg,#E9C25E 0%,#C9952B 55%,#9C6E1B 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
+ filter:drop-shadow(0 1px 0 rgba(90,50,10,.35)) drop-shadow(0 0 6px rgba(255,214,120,.45));padding:.1em .35em .25em;line-height:1.2;clip-path:inset(0 100% 0 0);opacity:0;pointer-events:none}
+.pena{position:absolute;width:3.2%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,#fff 0%,#FFE7A0 35%,rgba(255,200,80,0) 70%);transform:translate(-50%,-50%);opacity:0;pointer-events:none;box-shadow:0 0 12px 4px rgba(255,220,130,.6)}
+.selo2{position:absolute;left:48%;top:57.2%;transform:translate(-50%,-50%) rotate(-2deg);font-family:'Great Vibes',cursive;color:#7a4a28;font-size:6.2cqw;opacity:0;white-space:nowrap;pointer-events:none}
+.brilhos{position:absolute;inset:0;pointer-events:none}
+.brilhos i{position:absolute;width:1.6%;aspect-ratio:1;background:#FFE9A8;clip-path:polygon(50% 0,61% 39%,100% 50%,61% 61%,50% 100%,39% 61%,0 50%,39% 39%);opacity:0}
+/* Legendas amarelas estilo "caption" */
+.leg{position:absolute;left:5%;right:5%;bottom:9%;z-index:4;font-weight:900;font-size:6.6cqw;line-height:1.18;color:#FFE135;text-align:center;
+ text-shadow:0 0 3px #000,0 2px 0 #000,2px 0 0 #000,-2px 0 0 #000,0 -2px 0 #000,1px 1px 0 #000,-1px -1px 0 #000,1px -1px 0 #000,-1px 1px 0 #000;-webkit-text-stroke:.6px #000;transition:opacity .15s;opacity:0;pointer-events:none}
+.leg.on{opacity:1}
+.som{position:absolute;right:10px;top:10px;z-index:7;border:0;border-radius:999px;background:rgba(0,0,0,.62);color:#fff;font:inherit;font-weight:800;font-size:13px;padding:7px 12px;cursor:pointer;display:flex;gap:6px;align-items:center;animation:pulsa 1.6s ease-in-out infinite}
+.som[hidden]{display:none}
+@keyframes pulsa{50%{transform:scale(1.06)}}
+.play{position:absolute;inset:0;z-index:8;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,.25);border:0;cursor:pointer}
+.play[hidden]{display:none}.play span{background:var(--verm);color:#fff;font:inherit;font-weight:900;font-size:17px;padding:14px 22px;border-radius:999px;box-shadow:0 4px 14px rgba(0,0,0,.4)}
+/* Final da prévia: congela no livro e chama pro checkout */
+.fim{position:absolute;left:0;right:0;bottom:0;z-index:9;padding:12% 5% 4%;background:linear-gradient(180deg,rgba(20,8,4,0) 0%,rgba(20,8,4,.8) 22%,rgba(20,8,4,.94) 100%);color:#fff;opacity:0;transform:translateY(12px);transition:opacity .5s,transform .5s;pointer-events:none}
+.fim.on{opacity:1;transform:none;pointer-events:auto}
+.fim p{margin:0 0 8px;font-weight:800;font-size:max(13px,4.6cqw);line-height:1.25}
+.fim p b{color:#FFE135}
+.fim .btn{margin-top:6px;padding:12px 8px;font-size:max(14px,4.8cqw);box-shadow:0 4px 0 #135631}
+.rever{background:none;border:0;color:#f3e6cf;font:inherit;font-size:max(12px,3.6cqw);text-decoration:underline;margin-top:8px;cursor:pointer}
 .box{background:#fff;border-radius:18px;padding:18px;text-align:left;box-shadow:0 4px 16px rgba(60,20,10,.07)}
 .box li{margin:6px 0}.de{color:#888}.por{font-size:42px;font-weight:800;color:var(--verm);line-height:1.1}
 .btn{display:block;padding:17px;border-radius:14px;background:linear-gradient(180deg,#2ea35f,#1d7a44);color:#fff;font-weight:800;font-size:18px;text-decoration:none;box-shadow:0 6px 0 #135631;margin-top:14px;text-align:center}
 .mini{font-size:13px;color:#7a6a58;margin-top:10px;text-align:center}
-</style></head><body><div class="wrap">
-<!-- Prévia gerada (primeiros ~8s com o nome). CHECKOUT = Ticto (TICTO_CHECKOUT_URL). Preço decidido 10-12: R$19,90 (era 14,90) (era 9,90; revisão tráfego); bump foto R$9,90 fica no checkout da Ticto. -->
+/* Tela de chamada "Papai Noel está te ligando..." (abre antes da prévia; o toque em Atender liga o som, inclusive no iPhone) */
+body.ligando{overflow:hidden}
+.liga{position:fixed;inset:0;z-index:50;display:flex;flex-direction:column;align-items:center;justify-content:space-between;text-align:center;color:#fff;
+ padding:calc(26px + env(safe-area-inset-top)) 22px calc(30px + env(safe-area-inset-bottom));
+ background:linear-gradient(180deg,rgba(20,8,6,.55) 0%,rgba(20,8,6,.35) 40%,rgba(10,4,3,.85) 100%),url(previa/noel-ligando-fundo.jpg) center/cover,#2a120c;transition:opacity .35s,transform .35s}
+.liga.sai{opacity:0;transform:scale(1.04);pointer-events:none}
+.liga[hidden]{display:none}
+.liga-topo{font-size:14px;font-weight:700;letter-spacing:.02em;opacity:.9;display:flex;gap:8px;align-items:center;justify-content:center}
+.liga-topo i{width:8px;height:8px;border-radius:50%;background:#3ddc84;box-shadow:0 0 8px #3ddc84;animation:pisca 1.2s ease-in-out infinite}
+@keyframes pisca{50%{opacity:.3}}
+.liga-meio{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;width:100%}
+.ava{position:relative;width:min(42vw,170px);aspect-ratio:1;margin:0 0 26px}
+.ava img{position:relative;z-index:2;width:100%;height:100%;object-fit:cover;border-radius:50%;border:4px solid var(--ouro);box-shadow:0 8px 30px rgba(0,0,0,.5)}
+.ava i{position:absolute;inset:0;border-radius:50%;border:3px solid rgba(255,225,140,.75);animation:onda 2.1s ease-out infinite;z-index:1}
+.ava i:nth-child(2){animation-delay:.7s}.ava i:nth-child(3){animation-delay:1.4s}
+@keyframes onda{0%{transform:scale(1);opacity:.9}100%{transform:scale(1.75);opacity:0}}
+.liga h2{margin:0;font-size:34px;line-height:1.1;font-weight:900;text-shadow:0 2px 10px rgba(0,0,0,.5)}
+.liga h2 em{display:block;font-style:normal;font-weight:800;color:#FFE135;font-size:20px;margin-top:6px;letter-spacing:.01em}
+.liga-txt{margin:10px 0 0;font-size:18px;font-weight:700;min-height:1.4em;text-shadow:0 1px 6px rgba(0,0,0,.6)}
+.liga-pra{margin:8px 0 0;font-size:14px;opacity:.85}.liga-pra b{color:#FFE135}
+.liga-bts{display:flex;justify-content:space-around;width:100%;max-width:340px;margin:0 auto 6px;transition:opacity .25s}
+.liga.recusou .liga-bts{opacity:0;pointer-events:none}.liga.recusou .ava i{animation-play-state:paused;opacity:0}
+.liga-bts button{background:none;border:0;color:#fff;font:inherit;font-weight:800;font-size:15px;display:flex;flex-direction:column;align-items:center;gap:8px;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.liga-bts .c{width:74px;height:74px;border-radius:50%;display:grid;place-items:center;box-shadow:0 6px 18px rgba(0,0,0,.45)}
+.liga-bts svg{width:34px;height:34px;fill:#fff}
+.bt-rec .c{background:#E53935}.bt-rec svg{transform:rotate(135deg)}
+.bt-at .c{background:#2ecc5f;animation:chama 1.3s ease-in-out infinite}
+@keyframes chama{0%,100%{transform:translateY(0) rotate(0)}15%{transform:translateY(-4px) rotate(-10deg)}30%{transform:translateY(-4px) rotate(10deg)}45%{transform:translateY(0) rotate(0)}}
+.liga-dica{margin:14px 0 0;font-size:13px;opacity:.8}
+@media (max-height:640px){.ava{width:120px;margin-bottom:16px}.liga h2{font-size:28px}.liga-bts .c{width:64px;height:64px}}
+@media (prefers-reduced-motion:reduce){.ava i,.bt-at .c,.liga-topo i{animation:none}}
+.confia{font-size:13px;color:var(--verde);font-weight:700;margin-top:8px;text-align:center}
+@media (max-width:420px){h1{font-size:20px}.sub{font-size:13.5px;margin-bottom:4px}.wrap{padding-top:10px}}
+@media (prefers-reduced-motion:reduce){.som{animation:none}}
+</style></head><body class="ligando">
+<!-- Chamada de vídeo do Noel (lacuna 2 da pesquisa de concorrentes, 10-12). Atender = toque do usuário: a prévia já começa COM som (resolve o autoplay com som do iPhone). -->
+<div class="liga" id="liga" role="dialog" aria-modal="true" aria-labelledby="ligaTit">
+ <div class="liga-topo"><i></i>Chamada de vídeo do Polo Norte</div>
+ <div class="liga-meio">
+  <div class="ava"><i></i><i></i><i></i><img src="previa/noel-avatar.jpg" alt="Papai Noel" width="170" height="170"></div>
+  <h2 id="ligaTit">Papai Noel<em>está te ligando...</em></h2>
+  <p class="liga-txt" id="ligaTxt">Chamada pra <b class="nm" style="color:#FFE135">Maria</b> ✨</p>
+ </div>
+ <div class="liga-bts">
+  <button type="button" class="bt-rec" id="recusar" aria-label="Recusar a chamada"><span class="c"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg></span>Recusar</button>
+  <button type="button" class="bt-at" id="atender" aria-label="Atender a chamada do Papai Noel"><span class="c"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17 10.5V7c0-.55-.45-1-1-1H4c-.55 0-1 .45-1 1v10c0 .55.45 1 1 1h12c.55 0 1-.45 1-1v-3.5l4 4v-11l-4 4z"/></svg></span>Atender</button>
+ </div>
+ <p class="liga-dica">🔊 Aumenta o volume pra ouvir o Noel</p>
+</div>
+<div class="wrap">
+<!-- Prévia grátis instantânea (10-12): vídeo genérico pré-renderizado (previa/intro.mp4, 12s, sem nome) + nome escrito no livro pelo navegador + legendas amarelas.
+     Custo por visitante: zero (sem TTS, sem backend). Dados do quiz vêm do localStorage 'pedido_noel' (nada pessoal na URL).
+     CHECKOUT = Ticto https://payment.ticto.app/O43534EAD · Preço R$19,90 (decidido 10-12); bump foto R$9,90 fica no checkout da Ticto.
+     Roteiro do áudio genérico, gancho dos nomes gravados e calibragem: ver previa/LEIA-ME.md -->
 <h1>A prévia de <em id="n">Maria</em> está pronta!</h1>
-<p>Olha o Papai Noel encontrando o nome dela no livro 👇</p>
-<div class="v"><span class="selo">PRÉVIA</span><video id="vid" autoplay playsinline controls poster="poster.jpg"><source src="demo.mp4#t=0,9" type="video/mp4"></video></div>
+<p class="sub">Olha o Papai Noel encontrando o nome <span class="g-dela">dela</span> no livro 👇</p>
+<div class="v" id="caixa">
+ <span class="selo">PRÉVIA</span>
+ <div class="palco" id="palco">
+  <video id="vid" muted playsinline webkit-playsinline preload="auto" poster="previa/poster.jpg"><source src="previa/intro.mp4" type="video/mp4"></video>
+  <div class="brilhos" id="brilhos"></div>
+  <div class="nome" id="nomeLivro">Maria</div>
+  <div class="pena" id="pena"></div>
+  <div class="selo2" id="selo2">✓ bem-comportada</div>
+ </div>
+ <div class="leg" id="leg"></div>
+ <button class="som" id="som" type="button" aria-label="Ativar o som">🔊 Toque pra ouvir</button>
+ <button class="play" id="play" type="button" hidden><span>▶ Ver a prévia</span></button>
+ <div class="fim" id="fim">
+  <p>Quer o vídeo completo com o Papai Noel falando o nome de <b class="nm">Maria</b>, a idade e o pedido?</p>
+  <a class="btn cta" href="https://payment.ticto.app/O43534EAD">LIBERAR O VÍDEO COMPLETO 🎁</a>
+  <button class="rever" id="rever" type="button">↺ ver a prévia de novo</button>
+ </div>
+</div>
 <div class="box">
  <b>No vídeo completo, o Noel ainda:</b>
- <ul><li>fala a idade e o quanto ela cresceu</li><li>conta o segredinho que vocês escolheram</li><li>diz que os elfos já estão fazendo o presente</li><li>se despede e pede o biscoitinho do dia 24</li></ul>
+ <ul><li>fala a idade e o quanto <span class="g-ela">ela</span> cresceu</li><li>conta o segredinho que vocês escolheram</li><li>diz que os elfos já estão fazendo o presente</li><li>se despede e pede o biscoitinho do dia 24</li></ul>
  <b>+ Certificado de Criança Bem-Comportada pra imprimir</b>
  <div style="text-align:center;margin-top:12px"><div class="de">vídeos assim saem por <s>R$ 39,90</s> em outros sites</div><div class="por">R$ 19,90</div><div class="mini" style="margin:0">pagamento único · Pix ou cartão</div></div>
- <a class="btn" id="cta" href="TICTO_CHECKOUT_URL">LIBERAR O VÍDEO COMPLETO 🎁</a>
- <div class="mini">Chega na hora no seu WhatsApp e na área da família · Garantia de 7 dias</div>
-</div></div>
-<script>try{const p=JSON.parse(localStorage.getItem('pedido_noel')||'{}');if(p.nome)n.textContent=p.nome;}catch(e){}
-vid.addEventListener('timeupdate',()=>{if(vid.currentTime>9){vid.pause();vid.currentTime=9}});</script>
+ <a class="btn cta" id="cta" href="https://payment.ticto.app/O43534EAD">LIBERAR O VÍDEO COMPLETO 🎁</a>
+ <div class="mini">Chega no mesmo dia (até 12h) no seu WhatsApp e na área da família · Garantia de 7 dias</div>
+ <div class="confia">💛 O vídeo fica pra sempre com vocês: dá pra assistir até o Dia de Reis e muito depois.</div>
+</div><!-- links legais --><p style="font-size:12px;color:#7a6a58;text-align:center;margin:18px 0 0"><a href="privacidade.html" style="color:inherit">Privacidade</a> · <a href="termos.html" style="color:inherit">Termos de uso</a></p></div>
+<script>
+/* ====== Prévia instantânea · O Noel Falou Comigo ======
+ Linha do tempo (segundos do vídeo previa/intro.mp4, 12s):
+  0.0-3.6  janela com neve -> Noel lendo o livro   |  3.3-6.0 transição -> livro aberto (câmera para em 6.0 e fica parada)
+  6.5      chime + o nome começa a ser escrito (até 8.4)  |  8.8 "✓ bem-comportado(a)"  |  12.0 congela + chamada pro checkout
+ ÁUDIO: previa/geral.mp3 é o áudio genérico (hoje: placeholder só com chimes + silêncio, SEM voz falsa).
+   Roteiro da voz genérica a gravar 1 vez (Noel, sem dizer o nome): ver previa/LEIA-ME.md e LEGENDAS abaixo.
+ GANCHO NOMES GRAVADOS: se previa/nomes/index.json listar o slug do nome (ex.: "maria-eduarda" ou "maria"),
+   toca previa/nomes/<slug>.mp3 (só o nome falado pelo Noel, ~1s) em NOME_AUDIO_EM. Se não existir, segue só com o genérico, sem erro.
+*/
+const DUR=12, ESCREVE_INI=6.6, ESCREVE_FIM=8.4, SELO_EM=8.8, NOME_AUDIO_EM=7.3, CAM_INI=6.0;
+const LEGENDAS=[ // [início, fim, texto]  ({nome} só aparece se houver áudio gravado do nome)
+ [0.2,1.9,'Ho ho ho! 🎅'],
+ [2.1,4.9,'Deixa eu ver aqui no meu livro...'],
+ [5.1,6.3,'Hmm... hmm...'],
+ [6.5,8.5,'Achei! Olha quem está aqui!','Achei! {nome}!'],
+ [8.7,11.7,'Seu nome está no meu Livro do Bom Comportamento!']
+];
+const $=id=>document.getElementById(id);
+const vid=$('vid'),palco=$('palco'),caixa=$('caixa'),nomeEl=$('nomeLivro'),pena=$('pena'),selo2=$('selo2'),leg=$('leg'),som=$('som'),play=$('play'),fim=$('fim'),brilhos=$('brilhos');
+let p={};try{p=JSON.parse(localStorage.getItem('pedido_noel')||'{}')}catch(e){}
+const nome=(p.nome||'Maria').trim().replace(/\s+/g,' ').slice(0,20)||'Maria';
+const menino=p.genero==='m';
+$('n').textContent=nome;nomeEl.textContent=nome;document.querySelectorAll('.nm').forEach(e=>e.textContent=nome);
+if(menino){document.querySelectorAll('.g-dela').forEach(e=>e.textContent='dele');document.querySelectorAll('.g-ela').forEach(e=>e.textContent='ele');selo2.textContent='✓ bem-comportado'}
+
+/* --- áudio: genérico + nome gravado opcional --- */
+const geral=new Audio('previa/geral.mp3');geral.preload='auto';
+let audNome=null;
+const slug=s=>s.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+fetch('previa/nomes/index.json',{cache:'force-cache'}).then(r=>r.ok?r.json():[]).then(lista=>{
+ const set=new Set(lista||[]);const s1=slug(nome),s2=slug(nome.split(' ')[0]);const s=set.has(s1)?s1:set.has(s2)?s2:null;
+ if(s){audNome=new Audio('previa/nomes/'+s+'.mp3');audNome.preload='auto'}
+}).catch(()=>{});
+let comSom=false,nomeTocou=false;
+
+/* --- tamanho do nome: cabe na página (máx. 56% da largura do vídeo) --- */
+function ajustaNome(){
+ const w=caixa.clientWidth;if(!w)return;
+ const c=document.createElement('canvas').getContext('2d');let fs=w*0.15;
+ c.font=`400 ${fs}px "Great Vibes"`;const tw=c.measureText(nome).width;
+ if(tw>w*0.56)fs=fs*(w*0.56)/tw;fs=Math.max(fs,w*0.07);nomeEl.style.fontSize=fs+'px';
+}
+(document.fonts&&document.fonts.load?document.fonts.load('400 40px "Great Vibes"'):Promise.resolve()).then(ajustaNome,ajustaNome);
+if(window.ResizeObserver)new ResizeObserver(ajustaNome).observe(caixa);else addEventListener('resize',ajustaNome);
+
+/* --- brilhos em volta do nome --- */
+const BR=[[30,44],[68,45],[38,57],[63,56],[50,41],[24,52],[75,52]].map(([x,y])=>{const i=document.createElement('i');i.style.left=x+'%';i.style.top=y+'%';brilhos.appendChild(i);return i});
+
+const cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x));const ease=x=>{x=cl(x);return x*x*(3-2*x)};
+function quadro(){
+ const t=vid.ended?DUR:vid.currentTime;
+ // escrita do nome (revelação esquerda->direita com "pena" brilhando na ponta)
+ const pr=ease((t-ESCREVE_INI)/(ESCREVE_FIM-ESCREVE_INI));
+ nomeEl.style.opacity=t>=ESCREVE_INI?1:0;nomeEl.style.clipPath=nomeEl.style.webkitClipPath=`inset(-20% ${(100-pr*100).toFixed(2)}% -20% 0)`;
+ if(t>=ESCREVE_INI&&t<ESCREVE_FIM+0.3){const r=nomeEl.getBoundingClientRect(),rc=palco.getBoundingClientRect(),sx=rc.width/palco.offsetWidth||1;
+  const x=(r.left-rc.left)/sx+(r.width/sx)*pr,y=(r.top-rc.top)/sx+(r.height/sx)*(0.55+0.12*Math.sin(pr*22));
+  pena.style.left=x+'px';pena.style.top=y+'px';pena.style.opacity=t<ESCREVE_FIM?1:cl(1-(t-ESCREVE_FIM)/0.3)}else pena.style.opacity=0;
+ selo2.style.opacity=ease((t-SELO_EM)/0.6);
+ BR.forEach((b,k)=>{const tt=t-(ESCREVE_FIM-0.2)-k*0.18;const o=tt>0?Math.max(0,Math.sin(tt*3.2))*(t<DUR-0.05?1:0.6):0;b.style.opacity=o;b.style.transform=`scale(${0.6+o*0.8}) rotate(${tt*60}deg)`});
+ // zoom lento do palco (vídeo + nome juntos, então o alinhamento não quebra)
+ palco.style.transform=`scale(${1+0.045*ease((t-CAM_INI)/(DUR-CAM_INI))})`;
+ // legendas
+ const L=LEGENDAS.find(l=>t>=l[0]&&t<l[1]);const txt=L?((audNome&&comSom&&L[3])?L[3]:L[2]).replace('{nome}',nome):'';
+ if(leg.textContent!==txt){leg.textContent=txt}leg.classList.toggle('on',!!txt);
+ // nome gravado (opcional)
+ if(comSom&&audNome&&!nomeTocou&&t>=NOME_AUDIO_EM&&t<NOME_AUDIO_EM+0.6){nomeTocou=true;audNome.currentTime=0;audNome.play().catch(()=>{})}
+ // ressincroniza o áudio genérico com o vídeo
+ if(comSom&&!geral.paused&&Math.abs(geral.currentTime-t)>0.3&&t<DUR-0.3)geral.currentTime=t;
+ requestAnimationFrame(quadro);
+}
+requestAnimationFrame(quadro);
+
+function tocar(){const pr=vid.play();if(pr&&pr.catch)pr.catch(()=>{play.hidden=false})}
+function recomecar(ligarSom){
+ fim.classList.remove('on');nomeTocou=false;vid.currentTime=0;
+ if(ligarSom){comSom=true;som.hidden=true;
+  geral.currentTime=0;geral.play().catch(()=>{});
+  if(audNome){audNome.muted=true;audNome.play().then(()=>{audNome.pause();audNome.muted=false;audNome.currentTime=0}).catch(()=>{})} // "destrava" no iPhone dentro do toque
+ }
+ play.hidden=true;tocar();
+}
+som.onclick=e=>{e.stopPropagation();recomecar(true)};
+play.onclick=e=>{e.stopPropagation();recomecar(comSom)};
+$('rever').onclick=e=>{e.stopPropagation();recomecar(true)};
+caixa.addEventListener('click',e=>{if(e.target.closest('a,button'))return;if(!comSom)recomecar(true)});
+vid.addEventListener('ended',()=>{fim.classList.add('on');som.hidden=true;geral.pause()});
+vid.addEventListener('pause',()=>{if(!vid.ended)geral.pause()});
+
+/* --- chamada do Noel: Atender começa a prévia com som; Recusar brinca e liga de novo --- */
+const liga=$('liga'),ligaTxt=$('ligaTxt'),ligaH=$('ligaTit').querySelector('em');
+const ligaPadrao=ligaTxt.innerHTML;let tentaDeNovo=null;
+$('atender').onclick=e=>{e.stopPropagation();clearTimeout(tentaDeNovo);
+ recomecar(true); // dentro do toque: destrava vídeo + áudio no iPhone
+ liga.classList.add('sai');document.body.classList.remove('ligando');
+ setTimeout(()=>{liga.hidden=true},380)};
+$('recusar').onclick=e=>{e.stopPropagation();
+ liga.classList.add('recusou');ligaH.textContent='desligou...';ligaTxt.textContent='Ho ho ho, o Noel vai tentar de novo! 🎅';
+ clearTimeout(tentaDeNovo);tentaDeNovo=setTimeout(()=>{liga.classList.remove('recusou');ligaH.textContent='está te ligando de novo...';ligaTxt.innerHTML=ligaPadrao;$('atender').focus({preventScroll:true})},2600)};
+</script>
 </body></html>
