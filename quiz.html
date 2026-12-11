@@ -23,7 +23,7 @@ textarea{min-height:90px;resize:vertical}.contador{font-size:12px;color:#7a6a58;
 .ex{background:#fff;border-left:4px solid var(--ouro);padding:10px 12px;border-radius:8px;font-size:14px;margin:0 0 14px}
 .load{text-align:center;padding:40px 0}.load b{font-family:'Great Vibes',cursive;font-size:44px;color:var(--verm);font-weight:400}
 .spin{width:54px;height:54px;border:5px solid #eadfc8;border-top-color:var(--verm);border-radius:50%;margin:20px auto;animation:g 1s linear infinite}@keyframes g{to{transform:rotate(360deg)}}
-</style><script src="utm.js"></script><!-- origem da visita (UTM), sem pixel --></head><body><div class="wrap">
+</style><script src="utm.js"></script><script src="pixel.js" defer></script><!-- origem da visita (UTM) + pixel Meta (liga quando PIXEL_ID for preenchido em pixel.js) --></head><body><div class="wrap">
 <div class="barra"><i id="bar"></i></div><div class="cont" id="cont">1 / 9</div>
 <!-- MODELO: quiz de 9 passos (8 do líder Correio Mágico + "o Noel pede", 10-12, opcional, salva noel_pede = slug ou "nenhum"). Campos alimentam montar_video.py roteiro(). PREVIEW_ENDPOINT e CHECKOUT_URL a definir. -->
 <form id="f">
@@ -94,12 +94,12 @@ f.whatsapp.addEventListener('input',function(){let d=this.value.replace(/\D/g,''
 function show(){aviso.hidden=true;const nq=(f.nome.value||'').trim();document.querySelectorAll('.nmq').forEach(e=>e.textContent=nq||(f.genero.value==='m'?'ele':'ela'));ps.forEach((p,k)=>p.classList.toggle('on',k===i));bar.style.width=((i+1)/ps.length*100)+'%';cont.textContent=(i+1)+' / '+ps.length;volt.hidden=i===0;prox.textContent=i===ps.length-1?'VER A PRÉVIA GRÁTIS 🎅':'Continuar';ok();window.scrollTo(0,0)}
 volt.onclick=()=>{if(i>0){i--;show()}};
 prox.onclick=async()=>{const m=falta();if(m){avisa(m);return}aviso.hidden=true;if(i<ps.length-1){i++;show();return}
-  f.hidden=true;gerando.hidden=false;nm.textContent=f.nome.value;
+  f.hidden=true;gerando.hidden=false;nm.textContent=f.nome.value;if(window.PIXEL_NOEL)PIXEL_NOEL.lead();
   const d=new FormData(f);localStorage.setItem('pedido_noel',JSON.stringify(Object.fromEntries([...d].filter(([k])=>k!=='foto'))));
   // Prévia é gerada no navegador (previa.html lê o localStorage). Nada pessoal vai na URL.
   // Só chama backend se um dia PREVIEW_ENDPOINT virar uma URL real (https://...).
-  if(!/^https:\/\//.test(PREVIEW_ENDPOINT)){setTimeout(()=>location.href='previa.html',2200);return}
-  try{const r=await fetch(PREVIEW_ENDPOINT,{method:'POST',body:d});const j=await r.json();location.href='previa.html?id='+encodeURIComponent(j.id)}
-  catch(e){setTimeout(()=>location.href='previa.html',2200)}};
+  if(!/^https:\/\//.test(PREVIEW_ENDPOINT)){setTimeout(()=>location.href=(window.UTM_NOEL?UTM_NOEL.url('previa.html'):'previa.html'),2200);return}
+  try{const r=await fetch(PREVIEW_ENDPOINT,{method:'POST',body:d});const j=await r.json();location.href=(window.UTM_NOEL?UTM_NOEL.url('previa.html?id='+encodeURIComponent(j.id)):'previa.html?id='+encodeURIComponent(j.id))}
+  catch(e){setTimeout(()=>location.href=(window.UTM_NOEL?UTM_NOEL.url('previa.html'):'previa.html'),2200)}};
 show();
 </script></body></html>
